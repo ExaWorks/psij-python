@@ -77,7 +77,7 @@ def install_packages(dst: Path) -> None:
 
 def build(dst: Path, pd: Path, out: Path) -> None:
     _run(['python', '-m', 'sphinx', '--keep-going', '-b', 'html', 'docs', str(out)],
-         cwd=dst, env={'PYTHONPATH': f'{pd}:{dst}/src'})
+         cwd=dst, env={'PYTHONPATH': f'{pd}:{dst}/src', 'TYPEGUARD_DISABLE': '1'})
 
 
 def run() -> None:
