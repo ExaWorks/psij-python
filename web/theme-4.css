@@ -15,8 +15,12 @@
     --code-font: "Nunito Sans" !important;
 }
 
+body {
+    font-size: 14pt;
+}
+
 #psij-app * {
-    font-weight: 300 !important;
+    font-weight: 400;
 }
 
 #psij-app .fas, 
@@ -65,6 +69,10 @@
 
 .navbar-link a {
     font-size: 1.2em;
+}
+
+#version-selector .v-text-field__prefix, #version-selector .v-select__selections {
+    font-size: 14pt !important;
 }
 
 #psij-app h2,

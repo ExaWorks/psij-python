@@ -1,7 +1,9 @@
 import os
-from typing import List, Tuple
 
 import subprocess
+
+import docutils.nodes
+import sphinx.domains.python
 import sys
 
 from sphinx.ext.apidoc import main
@@ -58,8 +60,7 @@ extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.napoleon',
     'sphinx.ext.intersphinx',
-    'sphinx.ext.viewcode',
-    #'sphinx_autodoc_typehints'
+    'sphinx.ext.viewcode'
 ]
 
 
@@ -69,7 +70,15 @@ autodoc_default_options = {
     'show-inheritance': True
 }
 autodoc_typehints_description_target = "documented"
+autodoc_preserve_defaults = True
 typehints_use_signature_return = True
+
+if web_docs:
+    # properties and attributes before methods
+    from sphinx.ext import autodoc
+    autodoc.AttributeDocumenter.member_order = 40
+    autodoc.PropertyDocumenter.member_order = 40
+    autodoc.MethodDocumenter.member_order = 50
 
 
 release = None
@@ -133,7 +142,45 @@ class MyPythonDomain(PythonDomain):
         else:
             return orig_matches
 
+
+def _check_children(node, recurse):
+    replace = {}
+    found = False
+    for i in range(len(node)):
+        item = node[i]
+        if found and isinstance(item, docutils.nodes.Text) and item.astext() == ')':
+            replace[i] = ''
+        if found and isinstance(item, docutils.nodes.Text) and item.astext() == ' -- ':
+            replace[i] = '\n'
+            para = docutils.nodes.paragraph()
+            for j in range(i + 1, len(node)):
+                para += node[j]
+                node.remove(node[j])
+            node += para
+
+        if isinstance(item, docutils.nodes.Text) and item.astext() == ' (':
+            replace[i] = ': '
+            found = True
+        if recurse and isinstance(item, docutils.nodes.list_item):
+            _check_children(item[0], False)
+
+    for i, t in replace.items():
+        node[i] = docutils.nodes.Text(t)
+
+
+def make_field(self, types, domain, items, env = None, inliner = None, location = None):
+    field = self.make_field_prev(types, domain, items, env=env, inliner=inliner, location=location)
+    bodynode = field[1][0]
+    _check_children(bodynode, True)
+
+    return field
+
+
 # launch setup
 def setup(app):
     app.add_domain(MyPythonDomain, override=True)
+    if web_docs:
+        sphinx.domains.python.PyTypedField.make_field_prev = sphinx.domains.python.PyTypedField.make_field
+        sphinx.domains.python.PyTypedField.make_field = make_field
     app.connect('builder-inited', run_apidoc)
+
