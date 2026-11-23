@@ -48,7 +48,7 @@ class ScriptBasedLauncher(Launcher):
 
     * the job ID
     * a launcher log file, which is taken from the launcher_log_file configuration setting and
-      defaults to `/dev/null`
+      defaults to ``/dev/null``
     * the pre- and post- launcher scripts, or empty strings if they are not specified
 
     Additional positional arguments to the script can be specified by subclasses by overriding
@@ -58,7 +58,7 @@ class ScriptBasedLauncher(Launcher):
 
     A simple script library is provided in scripts/launcher_lib.sh. Its use is optional and it is
     intended to be included at the beginning of a main launcher script using
-    `source $(dirname "$0")/launcher_lib.sh`. It does the following:
+    ``source $(dirname "$0")/launcher_lib.sh``. It does the following:
 
     * sets '-e' mode (exit on error)
     * sets the variables _PSI_J_JOB_ID, _PSI_J_LOG_FILE, _PSI_J_PRE_LAUNCH, and
@@ -118,12 +118,12 @@ class ScriptBasedLauncher(Launcher):
 
     def _deploy_files(self, paths: List[Path]) -> Path:
         """
-        Deploys all files in a list to the same subdirectory of `config.work_directory`.
+        Deploys all files in a list to the same subdirectory of ``config.work_directory``.
 
         The directory is guaranteed to be unique for each distinct list of files. That is,
-        two invocations of this method with byte-by-byte identical files pointed to by `paths`
+        two invocations of this method with byte-by-byte identical files pointed to by ``paths``
         and in the same order, will lead to the same subdirectory; changing the order of files
-        in `paths` or changing the contents of one or more files in the list will lead to
+        in ``paths`` or changing the contents of one or more files in the list will lead to
         a different subdirectory.
         This allows files deployed together through this method to maintain relative references
         to each other while ensuring that different processes using different files do not interfere

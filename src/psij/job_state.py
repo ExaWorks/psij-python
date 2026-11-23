@@ -8,7 +8,8 @@ class JobState(bytes, Enum):
     """
     An enumeration holding the possible job states.
 
-    The possible states are: `NEW`, `QUEUED`, `ACTIVE`, `COMPLETED`, `FAILED`, and `CANCELED`.
+    The possible states are: ``NEW``, ``QUEUED``, ``ACTIVE``, ``COMPLETED``, ``FAILED``, and
+    ``CANCELED``.
     """
 
     def __new__(cls, index: int, order: int, name: str, final: bool) -> 'JobState':  # noqa: D102
@@ -55,7 +56,7 @@ class JobState(bytes, Enum):
     COMPLETED = (6, 6, 'COMPLETED', True)
     """
     This state represents a job that has completed *successfully* (i.e., with a zero exit code).
-    In other words, a job with the executable set to `/bin/false` cannot enter this state.
+    In other words, a job with the executable set to ``/bin/false`` cannot enter this state.
     """
     FAILED = (7, 6, 'FAILED', True)
     """
@@ -71,11 +72,11 @@ class JobState(bytes, Enum):
 
         Not all states are comparable. State transitions cannot violate this ordering.
 
-        :param other: the other `JobState` to compare to
-        :return: if this state is comparable with `other`, this method returns `True` or
-            `False` depending on the relative order between this state and `other`. That is,
-            `True` is returned if and only if this state can come after `other`. If this state
-            is not comparable with `other`, this method returns `None`.
+        :param other: the other ``JobState`` to compare to
+        :return: if this state is comparable with ``other``, this method returns ``True`` or
+            ``False`` depending on the relative order between this state and ``other``. That is,
+            ``True`` is returned if and only if this state can come after ``other``. If this state
+            is not comparable with ``other``, this method returns ``None``.
         """
         if self._order == other._order:
             if self._value_ == other._value_:
@@ -90,11 +91,11 @@ class JobState(bytes, Enum):
     @property
     def final(self) -> bool:
         """
-        Returns `True` if this state final.
+        Returns ``True`` if this state final.
 
         A state is final when no other state transition can occur after that state has been reached.
 
-        :return: `True` if this is a final state and `False` otherwise
+        :return: ``True`` if this is a final state and ``False`` otherwise
         """
         return self._final
 
@@ -107,14 +108,14 @@ class JobState(bytes, Enum):
         return self._name
 
     def __eq__(self, other: object) -> bool:
-        """Returns true if `other` represents the same state as this state."""
+        """Returns true if ``other`` represents the same state as this state."""
         if isinstance(other, JobState):
             return bool(self._value_ == other._value_)
         else:
             return False
 
     def __ne__(self, other: object) -> bool:
-        """Returns false only if `other` represents the same state as this state."""
+        """Returns false only if ``other`` represents the same state as this state."""
         if isinstance(other, JobState):
             return bool(self._value_ != other._value_)
         else:
@@ -131,9 +132,9 @@ class JobState(bytes, Enum):
     @staticmethod
     def from_name(name: str) -> 'JobState':
         """
-        Returns a `JobState` object corresponding to its string representation.
+        Returns a ``JobState`` object corresponding to its string representation.
 
-        This method is such that `state == JobState.from_name(str(state))`.
+        This method is such that ``state == JobState.from_name(str(state))``.
         """
         return _NAME_MAP[name]
 

@@ -74,16 +74,16 @@ class JobSpec(object):
                  cleanup_flags: StageOutFlags = StageOutFlags.ALWAYS):
         """
         :param executable: An executable, such as "/bin/date".
-        :param arguments: The argument list to be passed to the executable. Unlike with execve(),
-            the first element of the list will correspond to `argv[1]` when accessed by the invoked
-            executable.
+        :param arguments: The argument list to be passed to the executable. Unlike with
+            ``execve()``, the first element of the list will correspond to ``argv[1]`` when accessed
+            by the invoked executable.
         :param directory: The directory, on the compute side, in which the executable is to be run
         :param name: A name for the job. The name plays no functional role except that
             :class:`~psij.JobExecutor` implementations may attempt to use the name to label the
             job as presented by the underlying implementation.
-        :param inherit_environment: If this flag is set to `False`, the job starts with an empty
+        :param inherit_environment: If this flag is set to ``False``, the job starts with an empty
             environment. The only environment variables that will be accessible to the job are the
-            ones specified by this property. If this flag is set to `True`, which is the default,
+            ones specified by this property. If this flag is set to ``True``, which is the default,
             the job will also have access to variables inherited from the environment in which the
             job is run.
         :param environment: A mapping of environment variable names to their respective values.
@@ -108,10 +108,10 @@ class JobSpec(object):
         :param stage_in: Specifies a set of files to be staged in before the job is launched.
         :param stage_out: Specifies a set of files to be staged out after the job terminates.
         :param cleanup: Specifies a set of files to remove after the stage out process.
-        :param cleanup_flags: Specifies the conditions under which the files in `cleanup` should
+        :param cleanup_flags: Specifies the conditions under which the files in ``cleanup`` should
             be removed, such as when the job completes successfully. The flag
-            `StageOutFlags.IF_PRESENT` is ignored and no error condition is triggered if a file
-            specified by the `cleanup` argument is not present.
+            ``StageOutFlags.IF_PRESENT`` is ignored and no error condition is triggered if a file
+            specified by the ``cleanup`` argument is not present.
 
 
         All constructor parameters are accessible as properties.
@@ -119,7 +119,7 @@ class JobSpec(object):
         .. note::
             A note about paths.
 
-            It is strongly recommended that paths to `std*_path`, `directory`, etc. be specified
+            It is strongly recommended that paths to ``std*_path``, ``directory``, etc. be specified
             as absolute. While paths can be relative, and there are cases when it is desirable to
             specify them as relative, it is important to understand what the implications are.
 
@@ -129,11 +129,11 @@ class JobSpec(object):
             or may not point to the same file in both the location where the job is running and the
             location where the job is launched from.
 
-            For example, if launching jobs from a login node of a cluster, the path `/tmp/foo.txt`
+            For example, if launching jobs from a login node of a cluster, the path ``/tmp/foo.txt``
             will likely refer to locally mounted drives on both the login node and the compute
             node(s) where the job is running. However, since they are local mounts, the file
-            `/tmp/foo.txt` written by a job running on the compute node will not be visible by
-            opening `/tmp/foo.txt` on the login node. If an output file written on a compute node
+            ``/tmp/foo.txt`` written by a job running on the compute node will not be visible by
+            opening ``/tmp/foo.txt`` on the login node. If an output file written on a compute node
             needs to be accessed on a login node, that file should be placed on a shared filesystem.
             However, even by doing so, there is no guarantee that the shared filesystem is mounted
             under the same mount point on both login and compute nodes. While this is an unlikely
@@ -143,15 +143,15 @@ class JobSpec(object):
             as seen from the submission side (i.e., login node), the job working directory may be
             different from the working directory of the application that is launching the job. For
             example, an application that uses PSI/J to launch jobs on a cluster may be invoked from
-            (and have its working directory set to) `/home/foo`, where `/home` is a mount point for
-            a shared filesystem accessible by compute nodes. The launched job may specify
-            `stdout_path=Path('bar.txt')`, which would resolve to `/home/foo/bar.txt`. However, the
-            job may start in `/tmp` on the compute node, and its standard output will be redirected
-            to `/tmp/bar.txt`.
+            (and have its working directory set to) ``/home/foo``, where ``/home`` is a mount point
+            for a shared filesystem accessible by compute nodes. The launched job may specify
+            ``stdout_path=Path('bar.txt')``, which would resolve to ``/home/foo/bar.txt``. However,
+            the job may start in ``/tmp`` on the compute node, and its standard output will be
+            redirected to ``/tmp/bar.txt``.
 
             Relative paths are useful when there is a need to refer to the job directory that the
             scheduler chooses for the job, which is not generally known until the job is started by
-            the scheduler. In such a case, one must leave the `spec.directory` attribute empty and
+            the scheduler. In such a case, one must leave the ``spec.directory`` attribute empty and
             refer to files inside the job directory using relative paths.
         """
         self._name = name

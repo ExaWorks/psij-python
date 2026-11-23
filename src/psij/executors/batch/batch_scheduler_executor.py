@@ -145,7 +145,7 @@ class BatchSchedulerExecutor(JobExecutor):
     that of :func:`~generate_submit_script`. Besides an opened file which points to where the
     contents of the submit script are to be written, the parameters to
     :func:`~generate_submit_script` are the :class:`~psij.Job` that is being submitted and a
-    `context`, which is a dictionary with the following structure::
+    ``context``, which is a dictionary with the following structure::
 
         {
             'job': <the job being submitted>
@@ -156,7 +156,7 @@ class BatchSchedulerExecutor(JobExecutor):
             }
         }
 
-    The *script directory* is a directory (typically `~/.psij/work`) where submit scripts are
+    The *script directory* is a directory (typically ``~/.psij/work``) where submit scripts are
     written; it is also used for auxiliary files, such as the *exit code file* (see below) or the
     *script output file*.
 
@@ -169,11 +169,11 @@ class BatchSchedulerExecutor(JobExecutor):
     The submit script *must* perform two essential actions:
 
         1. redirect the output of the executable part of the script to the *script output file*,
-        which is a file in `<script_dir>` named `<native_id>.out`, where `<native_id>` is the id
-        given to the job by the queuing system.
+        which is a file in ``<script_dir>`` named ``<native_id>.out``, where ``<native_id>`` is the
+        id given to the job by the queuing system.
 
         2. store the exit code of the launch command in the *exit code file* named
-        `<native_id>.ec`, also inside `<script_dir>`.
+        ``<native_id>.ec``, also inside ``<script_dir>``.
 
     Additionally, where appropriate, the submit script should set the environment variable named
     ``PSIJ_NODEFILE`` to point to a file containing a list of nodes that are allocated for the job,
@@ -181,12 +181,12 @@ class BatchSchedulerExecutor(JobExecutor):
 
     Once the submit script is generated, the executor renders the submit command using
     :func:`~get_submit_command` and executes it. Its output is then parsed using
-    :func:`~job_id_from_submit_output` to retrieve the `native_id` of the job. Subsequently, the
+    :func:`~job_id_from_submit_output` to retrieve the ``native_id`` of the job. Subsequently, the
     job is registered with the queue polling thread.
 
     The queue polling thread regularly polls the batch scheduler queue for updates to job states.
     It builds the command for polling the queue using :func:`~get_status_command`, which takes a
-    list of `native_id` strings corresponding to all registered jobs. Implementations are
+    list of ``native_id`` strings corresponding to all registered jobs. Implementations are
     strongly encouraged to restrict the query of job states to the specified jobs in order to reduce
     the load on the queuing system. The output of the status command is then parsed using
     :func:`~parse_status_output` and the status of each job is updated accordingly. If the status
@@ -283,7 +283,7 @@ class BatchSchedulerExecutor(JobExecutor):
     def attach(self, job: Job, native_id: str) -> None:
         """Attaches a job to a native job.
 
-        Attempts to connect `job` to a native job with `native_id` such that the job correctly
+        Attempts to connect ``job`` to a native job with ``native_id`` such that the job correctly
         reflects updates to the status of the native job. If the native job was previously
         submitted using this executor (hence having an *exit code file* and a *script output file*),
         the executor will attempt to retrieve the exit code and errors from the job. Otherwise, it
@@ -338,7 +338,7 @@ class BatchSchedulerExecutor(JobExecutor):
         Returns
         -------
         A list of strings representing the command and arguments to execute in order to submit
-        the job, such as `['qsub', str(submit_file_path)]`.
+        the job, such as ``['qsub', str(submit_file_path)]``.
         """
         pass
 
@@ -377,7 +377,7 @@ class BatchSchedulerExecutor(JobExecutor):
         Returns
         -------
         A list of strings representing the command and arguments to execute in order to cancel
-        the job, such as, e.g., `['qdel', native_id]`.
+        the job, such as, e.g., ``['qdel', native_id]``.
         """
         pass
 
@@ -452,7 +452,7 @@ class BatchSchedulerExecutor(JobExecutor):
         -------
         A dictionary mapping native job ids to :class:`~psij.JobStatus` objects. The
         implementation of this method need not process the *exit code file* or the *script
-        output file* since it is done by the base `BatchSchedulerExecutor` implementation.
+        output file* since it is done by the base ``BatchSchedulerExecutor`` implementation.
         """
         pass
 
@@ -642,7 +642,7 @@ class BatchSchedulerExecutor(JobExecutor):
         """Returns a list of jobs known to the underlying implementation.
 
         See :func:`~psij.JobExecutor.list`.
-        The returned list is a list of `native_id` strings representing jobs known to the
+        The returned list is a list of ``native_id`` strings representing jobs known to the
         underlying batch scheduler implementation, whether submitted through this executor or not.
         Implementations are encouraged to restrict the results to jobs accessible by the current
         user.

@@ -29,7 +29,7 @@ class JobAttributes(object):
             instruct the backend to send this job to a particular queue.
         :param account: An account to use for billing purposes. Please note that the executor
             implementation (or batch scheduler) may use a different term for the option used for
-            accounting/billing purposes, such as `project`. However, scheduler must map this
+            accounting/billing purposes, such as ``project``. However, scheduler must map this
             attribute to the accounting/billing option in the underlying execution mechanism.
         :param reservation_id: Allows specifying an advanced reservation ID. Advanced reservations
             enable the pre-allocation of a set of resources/compute nodes for a certain duration
@@ -42,11 +42,11 @@ class JobAttributes(object):
             or underlying job execution mechanism that cannot otherwise be passed using the classes
             and properties provided by PSI/J. A specific example is that of the subclasses of
             :class:`~psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor`, which
-            look for custom attributes prefixed with their name and a dot (e.g., `slurm.constraint`,
-            `pbs.c`, `lsf.core_isolation`) and translate them into the corresponding batch
-            scheduler directives (e.g., `#SLURM --constraint=...`, `#PBS -c ...`,
-            `#BSUB -core_isolation ...`).
-        :param project_name: Deprecated. Please use the `account` attribute.
+            look for custom attributes prefixed with their name and a dot (e.g.,
+            ``slurm.constraint``, ``pbs.c``, ``lsf.core_isolation``) and translate them into the
+            corresponding batch scheduler directives (e.g., ``#SLURM --constraint=...``,
+            ``#PBS -c ...``, ``#BSUB -core_isolation ...``).
+        :param project_name: Deprecated. Please use the ``account`` attribute.
 
         All constructor parameters are accessible as properties.
         """
@@ -59,13 +59,23 @@ class JobAttributes(object):
         self._custom_attributes = custom_attributes
 
     def set_custom_attribute(self, name: str, value: object) -> None:
-        """Sets a custom attribute."""
+        """
+        Sets a custom attribute.
+
+        :param name: The attribute name
+        :param value:  The attribute value
+        """
         if self._custom_attributes is None:
             self._custom_attributes = {}
         self._custom_attributes[name] = value
 
     def get_custom_attribute(self, name: str) -> Optional[object]:
-        """Retrieves the value of a custom attribute."""
+        """
+        Retrieves the value of a custom attribute.
+
+        :param name: The name of the attribute.
+        :return: The value of the attribute.
+        """
         if self._custom_attributes is None:
             return None
         if name not in self._custom_attributes:
@@ -82,13 +92,10 @@ class JobAttributes(object):
         """
         Sets all custom attributes from the given dictionary.
 
-        Existing custom attributes defined on this instance of `JobAttributes`
+        Existing custom attributes defined on this instance of ``JobAttributes``
         are removed.
 
-        Parameters
-        ----------
-        attrs
-            A dictionary with the custom attributes to set.
+        :param attrs: A dictionary with the custom attributes to set.
         """
         self._custom_attributes = attrs
 
@@ -120,10 +127,19 @@ class JobAttributes(object):
         Parses a walltime string into a :class:`~datetime.timedelta`.
 
         The accepted walltime strings formats are:
+
         * hh:mm:ss
         * hh:mm
         * mm
-        * n\s*[y|M|d|h|m\s]
+        * n\\s*[y|M|d|h|m\s]
+
+        That is, three numeric groups separated by a ``:`` are interpreted
+        as hours, minutes, and seconds. If there are two such groups separated by a ``:``, then
+        they are interpreted as hours and minutes. If a single number is specified, it is
+        considered to be minutes unless one of the units (``y``, ``M``, ``d``, ``h``, ``m``, or
+        ``s``) are added with or without whitespaces between the number or the unit (e.g., `
+        `10 d``), in which case the number is interpreted as being a multiple of the specified unit
+        (years, months, days, hours, minutes, or seconds, respectively).
 
         Parameters
         ----------
@@ -161,7 +177,7 @@ class JobAttributes(object):
 
     @property
     def project_name(self) -> Optional[str]:
-        """Deprecated. Please use the `account` attribute."""
+        """Deprecated. Please use the ``account`` attribute."""
         return self.account
 
     @project_name.setter

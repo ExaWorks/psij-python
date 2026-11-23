@@ -18,7 +18,7 @@ class ResourceSpec(ABC):
     """
     A base class for resource specifications.
 
-    The `ResourceSpec` class is an abstract base class for all possible resource specification
+    The ``ResourceSpec`` class is an abstract base class for all possible resource specification
     classes in PSI/J.
     """
 
@@ -31,13 +31,13 @@ class ResourceSpec(ABC):
     @staticmethod
     def get_instance(version: int) -> 'ResourceSpec':
         """
-        Creates an instance of a `ResourceSpec` of the specified version.
+        Creates an instance of a ``ResourceSpec`` of the specified version.
 
         Parameters
         ----------
         version
-            The version of `ResourceSpec` to instantiate. For example, if `version == 1`, this
-            method will return a new instance of `ResourceSpecV1`.
+            The version of ``ResourceSpec`` to instantiate. For example, if ``version == 1``, this
+            method will return a new instance of ``ResourceSpecV1``.
         """
         if version == 1:
             return ResourceSpecV1()
@@ -58,26 +58,27 @@ class ResourceSpecV1(ResourceSpec):
                  memory: Optional[int] = None) -> None:
         """
         Some of the properties of this class are constrained. Specifically,
-        `process_count = node_count * processes_per_node`. Specifying all constrained properties
+        ``process_count = node_count * processes_per_node``. Specifying all constrained properties
         in a way that does not satisfy the constraint will result in an error. Specifying some
         of the constrained properties will result in the remaining one being inferred based on
         the constraint. This inference is done by this class. However, executor implementations
-        may chose to delegate this inference to an underlying implementation and ignore the
+        may chpose to delegate this inference to an underlying implementation and ignore the
         values inferred by this class.
 
         :param node_count: If specified, request that the backend allocate this many compute nodes
             for the job.
         :param process_count: If specified, instruct the backend to start this many process
-            instances. This defaults to `1`.
+            instances. This defaults to ``1``.
         :param processes_per_node: Instruct the backend to run this many process instances on each
             node.
         :param cpu_cores_per_process: Request this many CPU cores for each process instance. This
-            property is used by a backend to calculate the number of nodes from the `process_count`
+            property is used by a backend to calculate the number of nodes from the
+            ``process_count``
         :param gpu_cores_per_process: Request this many GPU cores for each process instance.
-        :param exclusive_node_use: If this parameter is set to `True`, the LRM is instructed to
+        :param exclusive_node_use: If this parameter is set to ``True``, the LRM is instructed to
             allocate to this job only nodes that are not running any other jobs, even if this job
             is requesting fewer cores than the total number of cores on a node. With this parameter
-            set to `False`, which is the default, the LRM is free to co-schedule multiple jobs
+            set to ``False``, which is the default, the LRM is free to co-schedule multiple jobs
             on a given node if the number of cores requested by those jobs total less than the
             amount available on the node.
         :param memory: The total amount, in bytes, of memory requested for the job.
@@ -151,8 +152,8 @@ class ResourceSpecV1(ResourceSpec):
         """
         Returns or calculates a node count.
 
-        If the `node_count` property is specified, this method returns it. If not, a node
-        count is calculated from `process_count` and `processes_per_node`.
+        If the ``node_count`` property is specified, this method returns it. If not, a node
+        count is calculated from ``process_count`` and ``processes_per_node``.
 
         :return: An integer value with the specified or calculated node count.
         """
@@ -164,8 +165,8 @@ class ResourceSpecV1(ResourceSpec):
         """
         Returns or calculates a process count.
 
-        If the `process_count` property is specified, this method returns it, otherwise it
-        returns 1.
+        If the ``process_count`` property is specified, this method returns it, otherwise it
+        returns ``1``.
 
         :return: An integer value with either the value of `process_count` or one if the
             former is not specified.
@@ -178,10 +179,11 @@ class ResourceSpecV1(ResourceSpec):
         """
         Returns or calculates the number of processes per node.
 
-        If the `processes_per_node` property is specified, this method returns it, otherwise
-        calculates it based on `process_count` and `node_count` if possible, or defaults to 1.
+        If the ``processes_per_node`` property is specified, this method returns it, otherwise
+        calculates it based on ``process_count`` and ``node_count`` if possible, or defaults to
+        ``1``.
 
-        :return: An integer value with either the value of `processes_per_node` or one if the
+        :return: An integer value with either the value of ``processes_per_node`` or one if the
             former cannot be determined.
         """
         assert self._computed_ppn is not None
@@ -190,10 +192,10 @@ class ResourceSpecV1(ResourceSpec):
     @property
     def memory_kb(self) -> Optional[int]:
         """
-        Returns the memory limit specified by the `memory` property, but in KB.
+        Returns the memory limit specified by the ``memory`` property, but in KB.
 
-        :return: If the `memory` property is set on this object, returns `memory // 1024`. If the
-            `memory` property is `None`, this method returns `None`.
+        :return: If the ``memory`` property is set on this object, returns ``memory // 1024``. If
+            the ``memory`` property is ``None``, this method returns ``None``.
         """
         if self.memory:
             return self.memory // 1024
@@ -202,7 +204,7 @@ class ResourceSpecV1(ResourceSpec):
 
     @property
     def version(self) -> int:
-        """Returns the version of this `ResourceSpec`, which is 1 for this class."""
+        """Returns the version of this ``ResourceSpec``, which is ``1`` for this class."""
         return 1
 
     def __eq__(self, o: object) -> bool:

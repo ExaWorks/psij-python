@@ -5,11 +5,19 @@ from typing import Optional, Union
 class JobExecutorConfig(object):
     """An abstract configuration class for :class:`~psij.JobExecutor` instances."""
 
-    #: A default `JobExecutorConfig` used when none is specified.
     DEFAULT: 'JobExecutorConfig' = None  # type: ignore
+    """A default ``JobExecutorConfig`` used when none is specified.
 
-    #: The default work directory when a work directory is not explicitly specified.
+    :meta hide-value:
+    """
+
     DEFAULT_WORK_DIRECTORY = Path.home() / '.psij' / 'work'
+    """The default work directory when a work directory is not explicitly specified.
+
+    Defaults to ``~/.psij/work``.
+
+    :meta hide-value:
+    """
 
     def __init__(self, launcher_log_file: Optional[Path] = None,
                  work_directory: Optional[Path] = None) -> None:
@@ -53,12 +61,12 @@ class JobExecutorConfig(object):
     @property
     def work_directory(self) -> Path:
         """
-        Configure the execor's work directory.
+        Configure the executor's work directory.
 
         Parameters
         ----------
         work_directory
-            A directory where submit scripts and auxiliary job files will be generated. In a,
+            A directory where submit scripts and auxiliary job files will be generated. In a
             cluster this directory needs to point to a directory on a shared filesystem. This is so
             that the exit code file, likely written on a service node, can be accessed by PSI/J,
             likely running on a head node.

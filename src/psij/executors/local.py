@@ -212,20 +212,20 @@ class LocalJobExecutor(JobExecutor):
         In Linux, attached jobs always appear to complete with a zero exit code regardless
         of the actual exit code.
     .. warning::
-        Instantiation of a local executor from both parent process and a `fork()`-ed process
-        is not guaranteed to work. In general, using `fork()` and multi-threading in Linux is
-        unsafe, as suggested by the `fork()` man page. While PSI/J attempts to minimize problems
-        that can arise when `fork()` is combined with threads (which are used by PSI/J), no
+        Instantiation of a local executor from both parent process and a ``fork()``-ed process
+        is not guaranteed to work. In general, using ``fork()`` and multi-threading in Linux is
+        unsafe, as suggested by the ``fork()`` man page. While PSI/J attempts to minimize problems
+        that can arise when ``fork()`` is combined with threads (which are used by PSI/J), no
         guarantees can be made and the chances of unexpected behavior are high. Please do not use
-        PSI/J with `fork()`. If you do, please be mindful that support for using PSI/J with
-        `fork()` will be limited.
+        PSI/J with ``fork()``. If you do, please be mindful that support for using PSI/J with
+        ``fork()`` will be limited.
     """
 
     def __init__(self, url: Optional[str] = None,
                  config: Optional[JobExecutorConfig] = None) -> None:
         """
         :param url: Not used, but required by the spec for automatic initialization.
-        :param config: The `LocalJobExecutor` does not have any configuration options.
+        :param config: The ``LocalJobExecutor`` does not have any configuration options.
         :type config: psij.JobExecutorConfig
         """
         super().__init__(url=url, config=config if config else JobExecutorConfig())
@@ -360,10 +360,10 @@ class LocalJobExecutor(JobExecutor):
         """
         Return a list of ids representing jobs that are running on the underlying implementation.
 
-        Specifically for the `LocalJobExecutor`, this returns a list of `~psij.NativeId` objects
+        Specifically for the ``LocalJobExecutor``, this returns a list of `~psij.NativeId` objects
         corresponding to the processes running under the current user on the local machine. These
-        processes need not correspond to jobs statrted by calling the `submit()` method of an
-        instance of a `LocalJobExecutor`.
+        processes need not correspond to jobs statrted by calling the ``submit()`` method of an
+        instance of a ``LocalJobExecutor``.
 
         :return: The list of `~psij.NativeId` objects corresponding to the current user's
             processes running locally.
@@ -378,7 +378,7 @@ class LocalJobExecutor(JobExecutor):
 
         The job must be in the :attr:`~psij.JobState.NEW` state. The exit code of the attached job
         will not be available upon completion and a zero exit code will always be returned for jobs
-        attached by the `LocalJobExecutor`.
+        attached by the ``LocalJobExecutor``.
 
         :param job: The job to attach.
         :param native_id: The native ID of the process to attached to, as obtained through
