@@ -30,7 +30,7 @@ computational scientists and workflow developers a common API for interacting
 
 
 .. toctree::
-    :maxdepth: 3
+    :maxdepth: 4
 
     getting_started
     user_guide
