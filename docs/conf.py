@@ -44,11 +44,6 @@ if web_docs:
     # so we can display that where the broken version would otherwise
     # have appeared.
     html_title = "PSI/J"
-    # Multi-version
-    smv_branch_whitelist = '^matchmeifyoucan$'
-    smv_remote_whitelist = None
-    smv_released_pattern = r'^\d+\.\d+\.\d+(\..*)?$'
-    smv_outputdir_format = 'v/{ref.name}'
 
 
 html_sidebars = {'**': ['globaltoc.html', 'relations.html', 'sourcelink.html', 'searchbox.html']}
@@ -67,8 +62,6 @@ extensions = [
     #'sphinx_autodoc_typehints'
 ]
 
-if web_docs:
-    extensions.append('sphinx_multiversion')
 
 autodoc_typehints = "description"
 autodoc_typehints_format = "short"
