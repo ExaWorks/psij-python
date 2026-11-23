@@ -91,7 +91,7 @@ my_dir = os.path.normpath(os.path.dirname(__file__))
 read_version(my_dir)
 
 intersphinx_mapping = {
-    'python': (f'https://docs.python.org/3.{sys.version_info.minor}', None),
+    'python': (f'https://docs.python.org/3.8', None),
 }
 
 # -- Setup for Sphinx API Docs -----------------------------------------------
