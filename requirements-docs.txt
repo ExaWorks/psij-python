@@ -7,9 +7,9 @@
 
 # Docs
 six
-Sphinx>=8.0,<9.0
+Sphinx>=7.0,<9.0
 sphinx_rtd_theme
-sphinx-tabs==3.5.0
+sphinx-tabs>=3.4.7,<=3.5.0
 
 # These are not requirements for PSI/J, but we pin the version
 # for compatibility reasons
