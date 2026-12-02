@@ -64,7 +64,7 @@ jobs:
           sudo /etc/init.d/ssh start
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
+          pip install -r requirements-tests.txt
           pip install -r requirements-connector-radical.txt
-          make launcher-scripts
           make install
           PYTHONPATH=$(flux env | grep PYTHONPATH | sed -E 's/.*PYTHONPATH="(.*)"/\1/') OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 make tests
