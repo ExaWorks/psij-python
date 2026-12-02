@@ -62,6 +62,10 @@ def _check_ranks(s: str, expected_ranks: int, expected_nodes: int) -> None:
 def test_nodes(execparams: ExecutorTestParams) -> None:
     if not _supported(execparams):
         pytest.skip('Unsupported executor/launcher combination')
+    if execparams.executor == 'sge':
+        # SGE has no node count request; host placement is dependent on PE allocation_rule.
+        # 2 nodes x 2 processes cannot be guaranteed
+        pytest.skip('SGE cannot enforce node counts')
 
     _make_test_dir()
 
@@ -90,7 +94,7 @@ def test_nodes(execparams: ExecutorTestParams) -> None:
 def _supported(ep: ExecutorTestParams) -> bool:
     if ep.executor == 'batch-test':
         return ep.launcher == 'batch-test'
-    if ep.executor in ['slurm', 'pbs', 'lsf']:
+    if ep.executor in ['slurm', 'pbs', 'lsf', 'sge']:
         return ep.launcher in ['mpirun', 'srun', 'ibrun']
 
     return False

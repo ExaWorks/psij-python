@@ -1,0 +1,94 @@
+#!/bin/bash
+
+#$ -S /bin/bash
+
+{{#sge_res.job_name}}
+#$ -N "{{.}}"
+{{/sge_res.job_name}}
+
+{{#job.spec.directory}}
+#$ -wd "{{.}}"
+{{/job.spec.directory}}
+{{^job.spec.directory}}
+#$ -cwd
+{{/job.spec.directory}}
+
+{{#job.spec.inherit_environment}}
+#$ -V
+{{/job.spec.inherit_environment}}
+
+{{#sge_res}}
+    {{#pe}}
+#$ -pe {{pe}} {{slots}}
+    {{/pe}}
+    {{#exclusive}}
+#$ -l {{exclusive_resource}}=true
+    {{/exclusive}}
+    {{#memory_per_slot_kb}}
+#$ -l {{memory_resource}}={{.}}K
+    {{/memory_per_slot_kb}}
+    {{#gpu_count}}
+#$ -l {{gpu_resource}}={{.}}
+    {{/gpu_count}}
+{{/sge_res}}
+
+{{#formatted_job_duration}}
+#$ -l h_rt={{.}}
+{{/formatted_job_duration}}
+
+{{#job.spec.attributes}}
+    {{#queue_name}}
+#$ -q {{.}}
+    {{/queue_name}}
+    {{#account}}
+#$ -A {{.}}
+    {{/account}}
+    {{#reservation_id}}
+#$ -ar {{.}}
+    {{/reservation_id}}
+{{/job.spec.attributes}}
+
+{{#custom_attributes}}
+    {{#sge}}
+#$ -{{key}} {{value}}
+    {{/sge}}
+{{/custom_attributes}}
+
+{{!since we redirect the output manually, below, tell SGE not to do its own thing, since it
+only results in empty files that are not cleaned up}}
+#$ -o /dev/null
+#$ -e /dev/null
+
+{{!JOB_ID is not available when the directives are evaluated, so redirect here}}
+exec &>> "{{psij.script_dir}}/$JOB_ID.out"
+
+{{#env}}
+export {{name}}={{value}}
+{{/env}}
+
+{{> batch_lib}}
+
+{{!SGE lists each host once in PE_HOSTFILE, together with its slot count ("host slots queue
+processors"); expand it to PBS-style form, with one line per slot}}
+PSIJ_NODEFILE="{{psij.script_dir}}/$JOB_ID.nodefile"
+if [ -n "$PE_HOSTFILE" ] && [ -f "$PE_HOSTFILE" ]; then
+    while read _PSIJ_HOST _PSIJ_SLOTS _PSIJ_REST; do
+        for _ in $(seq 1 1 $_PSIJ_SLOTS); do echo "$_PSIJ_HOST"; done
+    done < "$PE_HOSTFILE" > "$PSIJ_NODEFILE"
+else
+    hostname > "$PSIJ_NODEFILE"
+fi
+export PSIJ_NODEFILE
+
+{{> stagein}}
+_psij_update_status ACTIVE
+
+{{#psij.launch_command}}{{.}} {{/psij.launch_command}}
+_PSIJ_JOB_EC=$?
+
+{{> stageout}}
+{{> cleanup}}
+
+{{!we redirect to a file tied to the native ID so that we can reach the file with attach().}}
+echo $_PSIJ_JOB_EC > "{{psij.script_dir}}/$JOB_ID.ec"
+echo "_PSIJ_SCRIPT_DONE"

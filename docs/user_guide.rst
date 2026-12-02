@@ -75,6 +75,7 @@ currently provides the following executors:
     * ``local``: run jobs locally
     * ``lsf``: `IBM Spectrum LSF <https://www.ibm.com/docs/en/spectrum-lsf>`_
     * ``pbs``: `Altair's PBS-Professional <https://www.altair.com/pbs-professional>`_ and variations, such as OpenPBS.
+    * ``sge``: `Son of Grid Engine <https://arc.liv.ac.uk/trac/SGE>`_ and compatible Grid Engine variants
     * ``slurm``: `Slurm Scheduling System <https://slurm.schedmd.com/>`_
 
 

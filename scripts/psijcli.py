@@ -23,6 +23,7 @@ execute_parser.add_argument( "executor",
                                         "flux",
                                         "lsf",
                                         "rp",
+                                        "sge",
                                         "slurm"
                                         ],
                             )
