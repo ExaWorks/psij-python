@@ -147,6 +147,8 @@ def _translate_executor(config: Dict[str, str], executor: str) -> List[str]:
     if executor == 'auto_q':
         if config.option.environment.get('has_slurm'):
             return ['slurm']
+        elif config.option.environment.get('has_sge'):
+            return ['sge']
         elif config.option.environment.get('has_pbs'):
             return ['pbs']
         elif config.option.environment.get('has_lsf'):
@@ -165,7 +167,7 @@ def _translate_launcher(config: Dict[str, str], exec: str, launcher: str) -> str
     if launcher == 'auto_l':
         if exec == 'slurm':
             return 'srun'
-        elif exec == 'pbs':
+        elif exec == 'pbs' or exec == 'sge':
             return 'mpirun'
         elif exec == 'lsf':
             return 'ibrun'
@@ -465,7 +467,9 @@ def _discover_environment(config):
             logger.warning('Cannot get git repository information.')
     try:
         env['has_slurm'] = shutil.which('sbatch') is not None
-        if not env['has_slurm']:
+        # both SGE and PBS provide qsub; SGE installations define SGE_ROOT
+        env['has_sge'] = 'SGE_ROOT' in os.environ and shutil.which('qsub') is not None
+        if not env['has_slurm'] and not env['has_sge']:
             env['has_pbs'] = shutil.which('qsub') is not None
         env['has_lsf'] = shutil.which('bsub') is not None
         env['has_cobalt'] = shutil.which('cqsub') is not None
