@@ -71,6 +71,11 @@ standard-imghdr
             ''')
 
 
+def install_base_packages() -> None:
+    _run(['pip', 'install', '-r', 'requirements.txt'])
+    _run(['pip', 'uninstall', 'psij-python'])
+
+
 def install_packages(dst: Path) -> None:
     check_deps(dst.parent)
     _run(['pip', 'install', '-r', 'requirements-docs.txt', '-t', str(dst)], cwd=dst.parent)
@@ -96,6 +101,7 @@ def run() -> None:
             print('.', end='')
             pd = dst / '.packages'
             pd.mkdir(parents=True, exist_ok=True)
+            install_base_packages()
             install_packages(pd)
             print('.', end='')
             out = Path('docs').absolute() / '.web-build' / 'v' / label
@@ -105,6 +111,7 @@ def run() -> None:
             except Exception as ex:
                 traceback.print_exc()
                 print(f'Failed to build docs for {label}')
+                raise
             print()
 
 
