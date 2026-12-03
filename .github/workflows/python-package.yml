@@ -71,5 +71,7 @@ jobs:
           pip install -r requirements-dev.txt
           pip install -r requirements-tests.txt
           pip install -r requirements-connector-radical.txt
+          # See above
+          pip uninstall -y psij-python
           make install
           PYTHONPATH=$(flux env | grep PYTHONPATH | sed -E 's/.*PYTHONPATH="(.*)"/\1/'):$PWD/tests/plugins1:$PWD/tests/plugins2 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 make tests
