@@ -13,7 +13,7 @@ from typing import List, Type, Set, Tuple
 
 import psij
 
-HEADING_CHARS = ['-', '^', '~', '"', '*']
+HEADING_CHARS = ['=', '-', '^', '~', '"', '*']
 
 seen_names = set()
 
@@ -48,6 +48,10 @@ def is_class(name: str) -> bool:
 
 def is_function(name: str) -> bool:
     return inspect.isfunction(get_object(name))
+
+
+def get_module_name(fqn: str) -> str:
+    return fqn.split('.')[-1]
 
 
 def get_module_classes(name: str) -> List[str]:
@@ -101,7 +105,7 @@ def generate_tree() -> None:
                     out.write('.. toctree::\n    %s\n\n' % name[:-4])
                 elif is_module(name):
                     print('Module: %s' % name)
-                    write_heading(out, name + ' module', indent_level)
+                    write_heading(out, get_module_name(name) + ' module', indent_level)
                     out.write('.. automodule:: %s\n    :members:\n\n' % name)
                     print('%s -> %s' % (name, get_module_classes(name)))
                     seen_names.update(get_module_classes(name))
@@ -118,7 +122,7 @@ def generate_tree() -> None:
                     print('Class: %s' % name)
                     cls = get_object(name)
                     write_heading(out, cls.__name__, indent_level)
-                    out.write('.. autoclass:: %s\n    :members:\n' % name)
+                    autoclass(out, name, end=False)
                     if name in seen_names or cls.__name__ in seen_names:
                         out.write('    :noindex:\n')
                     out.write('\n')
@@ -128,6 +132,14 @@ def generate_tree() -> None:
                     write_heading(out, name, indent_level)
 
 
+def autoclass(out: TextIOBase, name: str, end=True) -> None:
+    out.write(f'.. autoclass:: {name}\n')
+    out.write('    :members:\n')
+    out.write('    :member-order: groupwise\n')
+    if end:
+        out.write('\n')
+
+
 def generate_executors(out: TextIOBase) -> None:
     from psij import JobExecutor
 
@@ -135,17 +147,17 @@ def generate_executors(out: TextIOBase) -> None:
         versions = JobExecutor._executors[name.lower()]
         assert len(versions) == 1
         qname = versions[0].desc.cls
-        write_heading(out, versions[0].desc.nice_name, 1)
-        out.write('.. autoclass:: %s\n\n' % qname)
+        write_heading(out, versions[0].desc.nice_name, 2)
+        autoclass(out, qname)
         seen_names.add(qname)
 
         module_name, class_name = split_class_name(qname)
         classes = get_module_classes(module_name)
         for cls in classes:
             if cls != class_name:
-                write_heading(out, cls, 2)
+                write_heading(out, cls, 3)
                 qname = module_name + '.' + cls
-                out.write('.. autoclass:: %s\n\n' % qname)
+                autoclass(out, qname)
                 seen_names.add(cls)
 
 
@@ -156,8 +168,8 @@ def generate_launchers(out: TextIOBase) -> None:
         versions = Launcher._launchers[name.lower()]
         assert len(versions) == 1
         qname = versions[0].desc.cls
-        write_heading(out, versions[0].desc.nice_name, 1)
-        out.write('.. autoclass:: %s\n\n' % qname)
+        write_heading(out, versions[0].desc.nice_name, 2)
+        autoclass(out, qname)
         seen_names.add(qname)
 
 
@@ -200,7 +212,7 @@ def generate_index() -> None:
         for name, val in _sorted_names(classes):
             write_heading(out, name, 2)
             qname = val.__module__ + '.' + name
-            out.write('.. autoclass:: %s\n' % qname)
+            autoclass(out, qname, end=False)
             if qname in seen_names or name in seen_names:
                 out.write('    :noindex:\n')
             out.write('\n\n')

@@ -56,7 +56,7 @@ class FluxJobExecutor(JobExecutor):
     ) -> None:
         """
         :param url: Not used, but required by the spec for automatic initialization.
-        :param config: The `FluxJobExecutor` does not have any configuration options.
+        :param config: The ``FluxJobExecutor`` does not have any configuration options.
         """
         # TODO: url is not passed
         # if not url.startswith('flux://'):

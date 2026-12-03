@@ -42,6 +42,19 @@ $(document).ready(function() {
     $("dl.attribute > dt.sig").each(function() {
         $(this).prepend("<em class=\"attribute\"><span class=\"pre\">attribute</span><span class=\"w\"></span></em>");
     });
+    // Parameters seem a bit messed up when using the typechecked decorator from
+    // typeguard
+    $("em.sig-param > .n > .pre").each(function() {
+        let text = $(this).text();
+        let ix = text.indexOf("=");
+        if (ix > 0) {
+            let name = text.substring(0, ix);
+            let rest = text.substring(ix + 1);
+            $(this).text(name);
+            $(this).parent().parent().append($("<span>").addClass("o").append($("<span>").addClass("pre").text("=")));
+            $(this).parent().parent().append($("<span>").addClass("default_value").append($("<span>").addClass("pre").text(rest)));
+        }
+    });
 });
 
 function detectAll(selectorType) {

@@ -32,7 +32,7 @@ class SingletonThread(threading.Thread):
     safer for when users really really want to take the risk against all advice.
 
     This class is meant as an abstract class and should be used by subclassing and implementing
-    the `run` method.
+    the ``run`` method.
     """
 
     _instances: Dict[int, Dict[type, 'SingletonThread']] = {}
@@ -41,7 +41,7 @@ class SingletonThread(threading.Thread):
     def __init__(self, name: Optional[str] = None, daemon: bool = False) -> None:
         """
         Instantiation of this class or one of its subclasses should be done through the
-        :meth:`get_instance` method rather than directly.
+        :meth:``get_instance`` method rather than directly.
 
         Parameters
         ----------

@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [3.8, 3.9, 3.10, 3.11, 3.12]
+        python-version: [3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15]
     runs-on: ubuntu-latest
 
     steps:
@@ -47,13 +47,15 @@ jobs:
     - name: Test with pytest
       uses: addnab/docker-run-action@v3
       with:
-        image: fluxrm/flux-core:focal
+        image: fluxrm/flux-core:noble
         options: -v ${{ github.workspace }}:/workspace -u root
         run: |
+          set -x
+          set -e
           cd /workspace
           echo "Running in ${PWD}"
           sudo apt update
-          sudo apt install -y openssh-server openssh-client netcat-traditional
+          sudo apt install -y openssh-server openssh-client netcat-traditional python3.12-venv
           mkdir -p "$HOME/.ssh"
           chmod 0755 "$HOME"
           chmod 0700 "$HOME/.ssh"
@@ -62,9 +64,14 @@ jobs:
           chmod 600 "$HOME/.ssh/authorized_keys"
           ls -la /etc/init.d/
           sudo /etc/init.d/ssh start
+          which python3
+          python3 -m venv .venv
+          . .venv/bin/activate
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
+          pip install -r requirements-tests.txt
           pip install -r requirements-connector-radical.txt
-          make launcher-scripts
+          # See above
+          pip uninstall -y psij-python
           make install
-          PYTHONPATH=$(flux env | grep PYTHONPATH | sed -E 's/.*PYTHONPATH="(.*)"/\1/') OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 make tests
+          PYTHONPATH=$(flux env | grep PYTHONPATH | sed -E 's/.*PYTHONPATH="(.*)"/\1/'):$PWD/tests/plugins1:$PWD/tests/plugins2 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 make tests

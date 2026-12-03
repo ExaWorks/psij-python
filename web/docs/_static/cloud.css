@@ -106,14 +106,15 @@ div.body {
     min-height: 6in;
     line-height: 1.5em;
     padding: 30px 20px;
+    padding-top: 4pt;
     min-width: 0;
-    max-width: calc(8in + max((100% - 14in) / 2, 8pt));
+    max-width: calc(8in + max((100% - 10in) / 2, 12pt));
     border-left: 1px solid var(--color-fg-lines);
-    padding-left: calc(max((100% - 14in) / 2, 8pt));
+    padding-left: calc(max((100% - 13in) / 2, 12pt));
 }
 
 div.sphinxsidebar {
-    margin-top: 4pt;
+    margin-top: 16pt;
     width: 3in;
     font-size: 90%;
     line-height: 1.25em;
@@ -260,7 +261,8 @@ div.sphinxglobaltoc ul a[href="#"] {
 
 div.sphinxglobaltoc ul a:not([href*="#"]) {
     font-size: 0.95em;
-    font-style: italic;
+    font-style: normal;
+    font-weight: 600 !important;
 }
 
 div.sphinx-toc li {
@@ -281,7 +283,8 @@ div.sphinx-toc li.current.active:not(.focus):before {
 
 div.sphinx-toc li.focus.local {
     border-left: 4pt solid;
-    border-left-color: var(--color-bg-inv-2)
+    margin-left: 5pt;
+    border-left-color: #00000020;
 }
 
 
@@ -485,7 +488,7 @@ div.body h1 {
 
 
 div.body > section > h1 {
-    margin: 48pt 0 8pt 0;
+    margin: 8pt 0 8pt 0;
 }
 
 
@@ -527,6 +530,10 @@ div.body p.rubric,
 #table-of-contents > h1,
 h1#search-documentation {
     margin: 1.2em 1px 0.2em 1px;
+}
+
+div.body h2:has(+dl.class), div.body h3:has(+dl.class) {
+    display: none;
 }
 
 
@@ -695,7 +702,7 @@ div.body .clear-none > h3 { clear: none; }
 
 div.body p {
     text-align: justify;
-    margin: 1.5em 0 1.5em 0;
+    margin: 0.1em 0 0.3em 0;
 }
 
 div.body li, div.body dd {
@@ -879,6 +886,11 @@ div.caution, div.important {
 
 div.warning {
     background-color: #ffe4e4; background-image: url("icon-warning.png");
+}
+
+div.admonition.warning {
+    background-color: #fb8c0040 !important;
+    border: thin solid;
 }
 
 div.danger, div.admonition.error {
@@ -1183,6 +1195,17 @@ dl.staticmethod > dt {
     border-radius: 3px;
 }
 
+dl.class > dt {
+    padding: 0.7em 1em 0.7em 0.6em;
+    margin-top: 8pt;
+}
+
+
+dl.class > dt.sig {
+    position: sticky;
+    top: 48px;
+}
+
 em.property:first-child > span.w,
 em.attribute:first-child > span.w {
     display: inline-block;
@@ -1195,14 +1218,14 @@ code.xref.py-meth > .pre,
 code.xref.py-mod > .pre,
 code.xref.py-attr > .pre {
     font-family: var(--code-font), sans-serif;
-    font-size: 12pt;
+    font-size: 14pt;
     color: #6060ff;
 }
 
 code.sig-name > .pre,
 dl.method > dt > code {
     font-family: var(--code-font), sans-serif;
-    font-size: 12pt;
+    font-size: 14pt;
 }
 
 dl.has-headerlink > dt,
@@ -1220,12 +1243,73 @@ dl.function > dt,
 dl.method > dt,
 dl.classmethod > dt,
 dl.staticmethod > dt {
-    background-color: #ffb88c;
+    border: none;
 }
 
+dl.method > dt::before {
+    display: inline-block;
+    content: "method ";
+    border: none;
+    padding: 0pt 3pt 0pt 3pt;
+    margin-right: 2pt;
+    font-family: var(--code-font), sans-serif;
+    font-weight: normal !important;
+    font-size: 13pt !important;
+}
+
+dl.method > dt.sig {
+    background-color: #ffb88c30;
+    border-radius: 4pt;
+    border: none;
+    border-left: 5pt solid #ffb88c;
+}
+
+dl.method > dt.sig > .property > .k > .pre {
+    font-size: 13pt !important;
+}
+
+dl.property > dt.sig, dl.attribute > dt.sig {
+    background-color: #fae19930;
+    border-radius: 4pt;
+    border: none;
+    border-left: 5pt solid #fae199;
+}
+
+dl.property > dt.sig > .property > .p:first-child > .pre::after {
+    content: " ";
+}
+
+dl.property > dt.sig > .property > .w {
+    margin: 0 1.5pt 0 1.5pt;
+}
+
+dl.attribute > dt.sig > .property > .w {
+    margin: 0 1.5pt 0 1.5pt;
+}
+
+dl.property > dt.sig > .property > .k > .pre,
+dl.attribute > dt.sig > .attribute > .pre {
+    font-family: var(--code-font), sans-serif;
+    font-weight: normal !important;
+    font-size: 13pt !important;
+    color: rgba(0, 0, 0, 0.6);
+    font-style: italic;
+}
+
+
 dl.class > dt {
-    background-color: #f5a080;
+    background-color: #fdede7;
     border-width: 0 0 0 6px;
+    border-left: 6px solid #f5a080;
+    width: 100%;
+    padding-right: 4pt;
+    text-indent: -12pt;
+    margin-left: 2pt;
+    padding-left: 18pt;
+}
+
+dl.class > dt * {
+    font-size: 14pt;
 }
 
 dl.exception > dt {
@@ -1247,10 +1331,35 @@ dl.field-list ul li {
 
 dl.field-list ul li strong,
 dl.field-list dd strong {
-    background-color: #f0f0f0;
+    color: #600000;
     padding-left: 2pt;
     padding-right: 2pt;
 }
+
+dl.class > dd > dl.field-list > dd  > ul > li > p:not(:first-child) {
+    margin-left: 16pt;
+}
+
+dl.class dl.field-list > dd {
+    margin-left: 2pt;
+    padding-left: 2pt;
+}
+
+dl.class dl.field-list > dt {
+    font-weight: bold !important;
+    color: #606060;
+    padding-left: 0;
+}
+
+dl.class dl.field-list {
+    margin-bottom: 4pt;
+}
+
+dl.class > dd > dl.method {
+    margin-top: 8pt;
+    margin-bottom: 8pt;
+}
+
 
 em.sig-param,
 dl.field-list em {
@@ -1259,13 +1368,23 @@ dl.field-list em {
     color: #401000;
 }
 
+em.sig-param > .n > .pre {
+    color: #600000;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+em.sig-param > .o > .pre, em.sig-param > .default_value > .pre {
+    color: #606060;
+}
+
 em.property, em.attribute {
     font-style: normal;
     font-weight: 400;
 }
 
 dl.property > dt, dl.attribute > dt {
-    background-color: #fae199;
+    /*background-color: #fae199;*/
     display: inline-block;
 }
 
@@ -1292,7 +1411,7 @@ dl.staticmethod > dt > .property:first-child {
 
 dt.sig, .sig-name {
     font-family: var(--code-font), sans-serif;
-    font-size: 12pt;
+    font-size: 14pt;
 }
 
 .desc-section  dl.attribute > dt:before {
@@ -1308,6 +1427,7 @@ dt.sig, .sig-name {
 .desc-section  dl.method:not([subtype]) > dt:before {
     content: "method";
     padding-right: 0.6em;
+    font-weight: normal;
 }
 
 dl > dt.highlighted {

@@ -9,7 +9,7 @@ class PBSClassicJobExecutor(GenericPBSJobExecutor):
     """A :class:`~psij.JobExecutor` for classic PBS systems.
 
     This executor uses resource specifications specific to Open PBS. Specifically,
-    this executor uses the `-l nodes=n:ppn=m` way of specifying nodes, which
+    this executor uses the ``-l nodes=n:ppn=m`` way of specifying nodes, which
     differs from the scheme used by PBS Pro.
     """
 

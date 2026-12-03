@@ -27,7 +27,7 @@ class Job(object):
     """
     This class represents a PSI/J job.
 
-    It encapsulates all of the information needed to run a job as well as the job’s state.
+    It encapsulates all the information needed to run a job as well as the job’s state.
     """
 
     def __init__(self, spec: Optional[JobSpec] = None) -> None:
@@ -55,10 +55,10 @@ class Job(object):
         """
         A read-only property containing the PSI/J job ID.
 
-        The ID is assigned automatically by the implementation when this `Job` object is
-        constructed. The ID is guaranteed to be unique on the machine on which the `Job` object
+        The ID is assigned automatically by the implementation when this ``Job`` object is
+        constructed. The ID is guaranteed to be unique on the machine on which the ``Job`` object
         was instantiated. The ID does not have to match the ID of the underlying LRM job, but is
-        used to identify `Job` instances as seen by a client application.
+        used to identify ``Job`` instances as seen by a client application.
         """
         return self._id
 
@@ -82,9 +82,9 @@ class Job(object):
 
         It is guaranteed that the status returned by this method is monotonic in time with respect
         to the partial ordering of :class:`~psij.JobStatus` types. That is, if
-        `job_status_1.state` and `job_status_2.state` are comparable and
-        `job_status_1.state < job_status_2.state`, then it is impossible for `job_status_2` to be
-        returned by a call placed prior to a call that returns `job_status_1` if both calls are
+        ``job_status_1.state`` and ``job_status_2.state`` are comparable and
+        ``job_status_1.state < job_status_2.state``, then it is impossible for ``job_status_2`` to
+        be returned by a call placed prior to a call that returns ``job_status_1`` if both calls are
         placed from the same thread or if a proper memory barrier is placed between the calls.
         Furthermore the job is guaranteed to go through all intermediate states in the
         `state model <https://exaworks.org/job-api-spec/specification#state-model>`_ before
@@ -176,19 +176,19 @@ class Job(object):
         """
         Waits for the job to reach certain states.
 
-        This method returns either when the job reaches one of the `target_states`, a state
-        following one of the `target_states`, a final state, or when an amount of time indicated by
-        the `timeout` parameter, if specified, passes. Returns the :class:`~psij.JobStatus` object
-        that has one of the desired states or `None` if the timeout is reached. For example,
-        `wait(target_states = [JobState.QUEUED]` waits until the job is in any of the `QUEUED`,
-        `ACTIVE`, `COMPLETED`, `FAILED`, or `CANCELED` states.
+        This method returns either when the job reaches one of the ``target_states``, a state
+        following one of the ``target_states``, a final state, or when an amount of time indicated
+        by the ``timeout`` parameter, if specified, passes. Returns the :class:`~psij.JobStatus`
+        object that has one of the desired states or ``None`` if the timeout is reached. For
+        example, ``wait(target_states = [JobState.QUEUED])`` waits until the job is in any of the
+        ``QUEUED``, ``ACTIVE``, ``COMPLETED``, ``FAILED``, or ``CANCELED`` states.
 
         :param timeout: An optional timeout after which this method returns even if none of the
-            `target_states` was reached. If not specified, wait indefinitely.
+            ``target_states`` was reached. If not specified, wait indefinitely.
         :param target_states: A set of states to wait for. If not specified, wait for any
             of the :attr:`~psij.JobState.final` states.
         :return: returns the :class:`~psij.JobStatus` object that caused the caused this call to
-            complete or `None` if the timeout is specified and reached.
+            complete or ``None`` if the timeout is specified and reached.
         """
         start = datetime.now()
         if not timeout:
@@ -238,7 +238,7 @@ class JobStatusCallback(ABC):
 
         Client code interested in receiving status notifications must implement this method. It is
         entirely possible that :attr:`psij.Job.status` when referenced from the body of this
-        method would return something different from the `status` passed to this callback. This is
+        method would return something different from the ``status`` passed to this callback. This is
         because the status of the job can be updated during the execution of the body of this
         method and, in particular, before the potential dereference to :attr:`psij.Job.status` is
         made.
@@ -260,5 +260,5 @@ class FunctionJobStatusCallback(JobStatusCallback):
         self.fn = fn
 
     def job_status_changed(self, job: Job, job_status: 'psij.JobStatus') -> None:
-        """See :func:`~psij.JobStatusCallback.job_status_changed`."""
+        """See :meth:`~.JobStatusCallback.job_status_changed`."""
         self.fn(job, job_status)

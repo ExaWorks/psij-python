@@ -47,10 +47,10 @@ class Descriptor(object):
     This class is used to enable PSI/J to discover and register executors and/or launchers.
 
     Executors wanting to register with PSI/J must place an instance of this class in a global
-    module list named `__PSI_J_EXECUTORS__` or `__PSI_J_LAUNCHERS__` in a module placed in the
-    `psij-descriptors` *namespace package*. In other words, in order to automatically register an
-    executor or launcher, a python file should be created inside a `psij-descriptors` package, such
-    as:
+    module list named ``__PSI_J_EXECUTORS__`` or ``__PSI_J_LAUNCHERS__`` in a module placed in the
+    ``psij-descriptors`` *namespace package*. In other words, in order to automatically register an
+    executor or launcher, a python file should be created inside a ``psij-descriptors`` package,
+    such as:
 
     .. code-block:: none
 
@@ -59,12 +59,12 @@ class Descriptor(object):
                 psij-descriptors/
                     descriptors_for_project.py
 
-    It is *essential* that the `psij-descriptors` package not contain an `__init__.py` file in
+    It is *essential* that the ``psij-descriptors`` package not contain an ``__init__.py`` file in
     order for Python to treat the package as a namespace package. This allows Python to combine
-    multiple `psij-descriptors` directories into one, which, in turn, allows PSI/J to detect and
+    multiple ``psij-descriptors`` directories into one, which, in turn, allows PSI/J to detect and
     load all descriptors that can be found in Python's library search path.
 
-    The contents of `descriptors_for_project.py` could then be as follows:
+    The contents of ``descriptors_for_project.py`` could then be as follows:
 
     .. code-block:: python
 
@@ -83,10 +83,10 @@ class Descriptor(object):
             ...
         ]
 
-    where `<name>` stands for the name used to instantiate the executor or launcher,
-    `<version_str>` is a version string such as `1.0.2`, and `<fqn_str>` is the fully qualified
-    class name that implements the executor or launcher such as
-    `psij.executors.local.LocalJobExecutor`.
+    where ``<name>`` stands for the name used to instantiate the executor or launcher,
+    ``<version_str>`` is a version string such as ``1.0.2``, and ``<fqn_str>`` is the fully
+    qualified class name that implements the executor or launcher such as
+    ``psij.executors.local.LocalJobExecutor``.
     """
 
     def __init__(self, name: str, version: Version, cls: str,
@@ -107,11 +107,12 @@ class Descriptor(object):
             A fully qualified name pointing to the class implementing an executor or launcher.
         aliases:
             An optional set of alternative names to make the executor available under as if
-            its `name` was the alias.
+            its ``name`` was the alias.
         nice_name:
             An optional string to use whenever a user-friendly name needs to be displayed to
-            a user. For example, a nice name for `pbs` would be `PBS` or `Portable Batch System`.
-            If not specified, the `nice_name` defaults to the value of the `name` parameter.
+            a user. For example, a nice name for ``pbs`` would be ``PBS`` or
+            ``Portable Batch System``. If not specified, the ``nice_name`` defaults to the value of
+            the ``name`` parameter.
         """
         self.name = name
         self.version = version

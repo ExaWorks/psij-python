@@ -31,13 +31,13 @@ class JobExecutor(ABC):
     def __init__(self, url: Optional[str] = None,
                  config: Optional[JobExecutorConfig] = None):
         """
-        :param url: The URL is a string that a `JobExecutor` implementation can interpret as the
+        :param url: The URL is a string that a ``JobExecutor`` implementation can interpret as the
             location of a backend.
-        :param config: An configuration specific to each `JobExecutor` implementation. This
-            parameter is marked as optional such that concrete `JobExecutor` classes can be
-            instantiated with no `config` parameter. However, concrete `JobExecutor` classes
+        :param config: An configuration specific to each ``JobExecutor`` implementation. This
+            parameter is marked as optional such that concrete ``JobExecutor`` classes can be
+            instantiated with no ``config`` parameter. However, concrete ``JobExecutor`` classes
             must pass a default configuration up the inheritance tree and ensure that the
-            `config` parameter of the ABC constructor is non-null.
+            ``config`` parameter of the ABC constructor is non-null.
         """
         self.url = url
         assert config
@@ -77,7 +77,7 @@ class JobExecutor(ABC):
 
         These checks are meant to trigger common runtime type errors somewhat early and with clear
         error messages. In production software, these checks can be disabled by invoking Python
-        with one of the optimization flags (`-O` or `-OO`).
+        with one of the optimization flags (``-O`` or ``-OO``).
 
         Upon completion, this method sets the :attr:`~psij.Job.executor` attribute of the job and
         returns the job specification.
@@ -125,11 +125,11 @@ class JobExecutor(ABC):
         has not been successfully sent to the underlying implementation, the job status remains
         unchanged, and no status notifications about the job will be fired.
 
-        A successful return of this method guarantees that the job's `native_id` property is set.
+        A successful return of this method guarantees that the job's ``native_id`` property is set.
 
         :raises InvalidJobException: Thrown if the job specification cannot be understood.
             This exception is fatal in that submitting another job with the exact same details will
-            also fail with an `InvalidJobException`. In principle, the underlying
+            also fail with an ``InvalidJobException``. In principle, the underlying
             implementation / LRM is the entity ultimately responsible for interpreting a
             specification and reporting any errors associated with it. However, in many cases, this
             reporting may come after a significant delay. In the interest of failing fast, library
@@ -137,7 +137,7 @@ class JobExecutor(ABC):
             this exception as soon as possible if that validation fails.
 
         :raises SubmitException: Thrown if the request cannot be sent to the underlying
-            implementation. Unlike `InvalidJobException`, this exception can occur for
+            implementation. Unlike ``InvalidJobException``, this exception can occur for
             reasons that are transient.
         """
         pass
@@ -152,13 +152,13 @@ class JobExecutor(ABC):
         discretion of the implementation, which may be at some later time. A successful
         cancellation is reflected in a change of status of the respective job to
         :attr:`~psij.JobState.CANCELED`. User code can synchronously wait until the
-        :attr:`~psij.JobState.CANCELED` state is reached using `job.wait(JobState.CANCELED)` or
-        even `job.wait()`, since the latter would wait for all final states, including
-        `JobState.CANCELED`. In fact, it is recommended that `job.wait()` be used because it is
+        :attr:`~psij.JobState.CANCELED` state is reached using ``job.wait(JobState.CANCELED)`` or
+        even ``job.wait()``, since the latter would wait for all final states, including
+        ``JobState.CANCELED``. In fact, it is recommended that `job.wait()` be used because it is
         entirely possible for the job to complete before the cancellation is communicated to the
         underlying implementation and before the client code receives the completion notification.
-        In such a case, the job will never enter the `CANCELED` state and
-        `job.wait(JobState.CANCELED)` would hang indefinitely.
+        In such a case, the job will never enter the ``CANCELED`` state and
+        ``job.wait(JobState.CANCELED)`` would hang indefinitely.
 
         :param job: The job to be canceled.
 
@@ -197,7 +197,7 @@ class JobExecutor(ABC):
 
         The callback will be invoked whenever a status change occurs for any of the jobs submitted
         to this job executor, whether they were submitted with an individual job status callback or
-        not. To remove the callback, set it to `None`.
+        not. To remove the callback, set it to ``None``.
 
         :param cb: An instance of :class:`~psij.job.JobStatusCallback` or a callable with two
             parameters: job of type :class:`~psij.Job` and job_status of type
@@ -222,15 +222,15 @@ class JobExecutor(ABC):
     def get_instance(name: str, version_constraint: Optional[str] = None, url: Optional[str] = None,
                      config: Optional[JobExecutorConfig] = None) -> 'JobExecutor':
         """
-        Returns an instance of a `JobExecutor`.
+        Returns an instance of a ``JobExecutor``.
 
         :param name: The name of the executor to return. This must be one of the values returned
-            by :func:`~psij.JobExecutor.get_executor_names`. If the value of the `name` parameter
+            by :func:`~psij.JobExecutor.get_executor_names`. If the value of the ``name`` parameter
             is not one of the valid values returned by
-            :func:`~psij.JobExecutor.get_executor_names`, `ValueError` is raised.
+            :func:`~psij.JobExecutor.get_executor_names`, ``ValueError`` is raised.
         :param version_constraint: A version constraint for the executor in the form
             '(' <op> <version>[, <op> <version[, ...]] ')', such as "( > 0.0.2, != 0.0.4)".
-        :param url: An optional URL to pass to the `JobExecutor` instance.
+        :param url: An optional URL to pass to the ``JobExecutor`` instance.
         :param config: An optional configuration to pass to the instance.
         :return: A JobExecutor.
         """
@@ -247,7 +247,7 @@ class JobExecutor(ABC):
     @staticmethod
     def register_executor(desc: Descriptor, root: str) -> None:
         """
-        Registers a `JobExecutor` class through a :class:`~psij.descriptor.Descriptor`.
+        Registers a ``JobExecutor`` class through a :class:`~psij.descriptor.Descriptor`.
 
         The class can then be later instantiated using :func:`~psij.JobExecutor.get_instance`.
 
@@ -280,11 +280,12 @@ class JobExecutor(ABC):
         Returns a set of registered executor names.
 
         Names returned by this method can be passed to :func:`~psij.JobExecutor.get_instance` as
-        the `name` parameter.
+        the ``name`` parameter.
 
         Returns
         -------
-        A set of executor names corresponding to the known executors.
+        :
+            A set of executor names corresponding to the known executors.
         """
         return set(JobExecutor._executors.keys())
 

@@ -13,7 +13,7 @@ class JobStatus(object):
         """
         :param state: The :class:`~psij.JobState` of this status.
         :param time: The time, as would be returned by :func:`time.time()`, at which the
-            transition to the new state occurred. If not specified, the time when this `JobStatus`
+            transition to the new state occurred. If not specified, the time when this ``JobStatus``
             was instantiated will be used.
         :param message: An optional message associated with the transition.
         :param exit_code: An optional exit code for the job, if the job has completed.
@@ -33,14 +33,14 @@ class JobStatus(object):
     @property
     def final(self) -> bool:
         """
-        Returns the `final` property of the underlying state.
+        Returns the ``final`` property of the underlying state.
 
-        :return: `True` if the state is final and `False` otherwise.
+        :return: ``True`` if the state is final and ``False`` otherwise.
         """
         return self.state.final
 
     def __str__(self) -> str:
-        """Returns a string representation of this `JobStatus` instance."""
+        """Returns a string representation of this ``JobStatus`` instance."""
         s = 'JobStatus[{!s}, time={}'.format(self.state, self.time)
         if self.message is not None:
             s = s + ', message={}'.format(self.message)

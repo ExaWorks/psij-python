@@ -1,10 +1,11 @@
 import os
-from typing import List, Tuple
 
 import subprocess
+
+import docutils.nodes
+import sphinx.domains.python
 import sys
 
-import sphinx_rtd_theme
 from sphinx.ext.apidoc import main
 
 web_docs = False
@@ -19,10 +20,9 @@ master_doc = 'index'
 project = u'PSI/J'
 copyright = u'The ExaWorks Team'
 if web_docs:
-	html_theme = 'cloud'
+    html_theme = 'cloud'
 else:
 	html_theme = 'sphinx_rtd_theme'
-	html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 html_favicon = 'favicon.ico'
 autoclass_content = 'both'
 add_module_names = False
@@ -46,11 +46,6 @@ if web_docs:
     # so we can display that where the broken version would otherwise
     # have appeared.
     html_title = "PSI/J"
-    # Multi-version
-    smv_branch_whitelist = '^matchmeifyoucan$'
-    smv_remote_whitelist = None
-    smv_released_pattern = r'^\d+\.\d+\.\d+(\..*)?$'
-    smv_outputdir_format = 'v/{ref.name}'
 
 
 html_sidebars = {'**': ['globaltoc.html', 'relations.html', 'sourcelink.html', 'searchbox.html']}
@@ -62,21 +57,29 @@ html_css_files = ["extras.css"]
 
 # Setup Sphinx extensions (and associated variables)
 extensions = [
-    'sphinx.ext.napoleon',
     'sphinx.ext.autodoc',
-    'sphinx.ext.autodoc.typehints',
+    'sphinx.ext.napoleon',
     'sphinx.ext.intersphinx',
-    'sphinx.ext.viewcode',
+    'sphinx.ext.viewcode'
 ]
 
-if web_docs:
-    extensions.append('sphinx_multiversion')
 
 autodoc_typehints = "description"
 autodoc_typehints_format = "short"
 autodoc_default_options = {
     'show-inheritance': True
 }
+autodoc_typehints_description_target = "documented"
+autodoc_preserve_defaults = True
+typehints_use_signature_return = True
+
+if web_docs:
+    # properties and attributes before methods
+    from sphinx.ext import autodoc
+    autodoc.AttributeDocumenter.member_order = 40
+    autodoc.PropertyDocumenter.member_order = 40
+    autodoc.MethodDocumenter.member_order = 50
+
 
 release = None
 version = None
@@ -97,7 +100,7 @@ my_dir = os.path.normpath(os.path.dirname(__file__))
 read_version(my_dir)
 
 intersphinx_mapping = {
-    'python': ('https://docs.python.org/3', None),
+    'python': (f'https://docs.python.org/3.8', None),
 }
 
 # -- Setup for Sphinx API Docs -----------------------------------------------
@@ -119,25 +122,7 @@ def run_apidoc(sphinx):
         main(['-f', '-t', os.path.join(my_dir, '_sphinx'), '-o', output_path, src_dir])
 
 
-# The following is a hack to allow returns in numpy style doctstrings to
-# not duplicate the return type specified by the normal type hints.
-# This was taken from https://github.com/svenevs/elba
-# It was submitted as a patch to the napoleon extension. Unfortunately,
-# it was rejected by the maintainers of napoleon
-# (see https://github.com/sphinx-doc/sphinx/issues/7077).
-def _consume_returns_section(self) -> List[Tuple[str, str, List[str]]]:
-    self._consume_empty()
-    desc_lines = []
-    while not self._is_section_break():
-        desc_lines.append(next(self._line_iter))
-
-    return [("", "", desc_lines)]
-
-from sphinx.ext.napoleon.docstring import NumpyDocstring
-NumpyDocstring._consume_returns_section = _consume_returns_section
-
-
-# And this is for "More than one target found for cross-reference"
+# This is for "More than one target found for cross-reference"
 # See https://github.com/sphinx-doc/sphinx/issues/3866
 from sphinx.domains.python import PythonDomain
 
@@ -157,7 +142,45 @@ class MyPythonDomain(PythonDomain):
         else:
             return orig_matches
 
+
+def _check_children(node, recurse):
+    replace = {}
+    found = False
+    for i in range(len(node)):
+        item = node[i]
+        if found and isinstance(item, docutils.nodes.Text) and item.astext() == ')':
+            replace[i] = ''
+        if found and isinstance(item, docutils.nodes.Text) and item.astext() == ' -- ':
+            replace[i] = '\n'
+            para = docutils.nodes.paragraph()
+            for j in range(i + 1, len(node)):
+                para += node[j]
+                node.remove(node[j])
+            node += para
+
+        if isinstance(item, docutils.nodes.Text) and item.astext() == ' (':
+            replace[i] = ': '
+            found = True
+        if recurse and isinstance(item, docutils.nodes.list_item):
+            _check_children(item[0], False)
+
+    for i, t in replace.items():
+        node[i] = docutils.nodes.Text(t)
+
+
+def make_field(self, types, domain, items, env = None, inliner = None, location = None):
+    field = self.make_field_prev(types, domain, items, env=env, inliner=inliner, location=location)
+    bodynode = field[1][0]
+    _check_children(bodynode, True)
+
+    return field
+
+
 # launch setup
 def setup(app):
     app.add_domain(MyPythonDomain, override=True)
+    if web_docs:
+        sphinx.domains.python.PyTypedField.make_field_prev = sphinx.domains.python.PyTypedField.make_field
+        sphinx.domains.python.PyTypedField.make_field = make_field
     app.connect('builder-inited', run_apidoc)
+

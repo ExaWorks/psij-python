@@ -49,7 +49,7 @@ class SubmitException(Exception):
         """
         self.transient = transient
         """
-        Returns `True` if the underlying condition that triggered this exception is transient.
+        Returns ``True`` if the underlying condition that triggered this exception is transient.
         Jobs that cannot be submitted due to a transient exceptional condition have chance of being
         successfully re-submitted at a later time, which is a suggestion to client code that it
         could re-attempt the operation that triggered this exception. However, the exact chances of
