@@ -55,7 +55,7 @@ def check_deps(dst: Path) -> None:
     with open(reqs_path) as f:
         reqs = f.read()
 
-    if 'Sphinx==4.5.0' in reqs and 'sphinxcontrib-applehelp' not in reqs:
+    if 'Sphinx==4.5.0' in reqs:
         with open(reqs_path, 'w') as f:
             f.write(reqs)
             f.write('''
@@ -64,6 +64,8 @@ sphinxcontrib-devhelp==1.0.2
 sphinxcontrib-htmlhelp==2.0.1
 sphinxcontrib-serializinghtml==1.1.5
 sphinxcontrib-qthelp==1.0.3
+setuptools<82
+standard-imghdr
             ''')
 
 
