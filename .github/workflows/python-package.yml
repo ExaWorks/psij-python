@@ -47,7 +47,7 @@ jobs:
     - name: Test with pytest
       uses: addnab/docker-run-action@v3
       with:
-        image: fluxrm/flux-core:focal
+        image: fluxrm/flux-core:noble
         options: -v ${{ github.workspace }}:/workspace -u root
         run: |
           cd /workspace
