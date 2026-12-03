@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>psij.serialize &mdash; PSI/J 0.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/extras.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/extras.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PSI/J
+          </a>
+              <div class="version">
+                0.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">The PSI/J API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development/index.html">Developer Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PSI/J</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">psij.serialize</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for psij.serialize</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.job_spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">JobSpec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.job_attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">JobAttributes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+
+<span class="c1"># TODO: fix dosctrings</span>
+<div class="viewcode-block" id="Export"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Export">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Export</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A class for exporting psij data types."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initializes an export object."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">''</span>
+
+<div class="viewcode-block" id="Export.envelope"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Export.envelope">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">envelope</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""TODO."""</span>
+        <span class="n">envelope</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+
+        <span class="n">envelope</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">'version'</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="s1">'type'</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span>
+            <span class="s1">'data'</span><span class="p">:</span> <span class="kc">None</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="n">envelope</span></div>
+
+<div class="viewcode-block" id="Export.to_dict"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Export.to_dict">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns a dictionary representation of an object."""</span>
+        <span class="n">new_dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">JobSpec</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Can't create dict, type "</span> <span class="o">+</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">+</span> <span class="s2">" not supported"</span><span class="p">)</span>
+
+        <span class="n">new_dict</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">to_dict</span>
+
+        <span class="k">return</span> <span class="n">new_dict</span></div>
+
+<div class="viewcode-block" id="Export.export"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Export.export">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">dest</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Serializes an object to a file."""</span>
+        <span class="n">source_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+
+        <span class="n">envelope</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">envelope</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="n">source_type</span><span class="p">)</span>
+        <span class="n">envelope</span><span class="p">[</span><span class="s1">'data'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span>
+
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">dest</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">envelope</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="kc">True</span></div></div>
+
+
+<div class="viewcode-block" id="Import"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Import">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">Import</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""A class for importing psij data types."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_dict2spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read a JobSpec from a dicttionary."""</span>
+        <span class="c1"># Initial spec object</span>
+        <span class="n">spec</span> <span class="o">=</span> <span class="n">JobSpec</span><span class="p">()</span>
+
+        <span class="c1"># Map properties to keys</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="k">if</span> <span class="s1">'name'</span> <span class="ow">in</span> <span class="n">d</span> <span class="k">else</span> <span class="n">d</span><span class="p">[</span><span class="s1">'_name'</span><span class="p">]</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">executable</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'executable'</span><span class="p">]</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">arguments</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'arguments'</span><span class="p">]</span>
+
+        <span class="n">spec</span><span class="o">.</span><span class="n">directory</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'directory'</span><span class="p">])</span> <span class="k">if</span> <span class="p">(</span><span class="s1">'directory'</span> <span class="ow">in</span> <span class="n">d</span><span class="p">)</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="s1">'directory'</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">inherit_environment</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'inherit_environment'</span><span class="p">]</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">environment</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'environment'</span><span class="p">]</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">stdin_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'stdin_path'</span><span class="p">])</span> <span class="k">if</span> <span class="p">(</span>
+            <span class="s1">'stdin_path'</span> <span class="ow">in</span> <span class="n">d</span><span class="p">)</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="s1">'stdin_path'</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">stdout_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'stdout_path'</span><span class="p">])</span> <span class="k">if</span> <span class="p">(</span>
+            <span class="s1">'stdout_path'</span> <span class="ow">in</span> <span class="n">d</span><span class="p">)</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="s1">'stdout_path'</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">stderr_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'stderr_path'</span><span class="p">])</span> <span class="k">if</span> <span class="p">(</span>
+            <span class="s1">'stderr_path'</span> <span class="ow">in</span> <span class="n">d</span><span class="p">)</span> <span class="ow">and</span> <span class="n">d</span><span class="p">[</span><span class="s1">'stderr_path'</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">resources</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'resources'</span><span class="p">]</span>
+
+        <span class="c1"># Handle attributes property</span>
+        <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">]:</span>
+            <span class="n">ja</span> <span class="o">=</span> <span class="n">JobAttributes</span><span class="p">()</span>
+
+            <span class="n">attributes</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">]</span>
+            <span class="n">ja</span><span class="o">.</span><span class="n">duration</span> <span class="o">=</span> <span class="n">attributes</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span>
+            <span class="n">ja</span><span class="o">.</span><span class="n">queue_name</span> <span class="o">=</span> <span class="n">attributes</span><span class="p">[</span><span class="s1">'queue_name'</span><span class="p">]</span>
+            <span class="n">ja</span><span class="o">.</span><span class="n">reservation_id</span> <span class="o">=</span> <span class="n">attributes</span><span class="p">[</span><span class="s1">'reservation_id'</span><span class="p">]</span>
+            <span class="n">ja</span><span class="o">.</span><span class="n">_custom_attributes</span> <span class="o">=</span> <span class="n">attributes</span><span class="p">[</span><span class="s1">'custom_attributes'</span><span class="p">]</span> \
+                <span class="k">if</span> <span class="s2">"custom_attributes"</span> <span class="ow">in</span> <span class="n">attributes</span> <span class="k">else</span> <span class="kc">None</span>
+
+            <span class="n">spec</span><span class="o">.</span><span class="n">attributes</span> <span class="o">=</span> <span class="n">ja</span>
+
+        <span class="k">return</span> <span class="n">spec</span>
+
+<div class="viewcode-block" id="Import.from_dict"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Import.from_dict">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">hash</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">target_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reads an object from a dict."""</span>
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">!=</span> <span class="s2">"JobSpec"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Can't create object, type "</span> <span class="o">+</span> <span class="n">target_type</span> <span class="o">+</span> <span class="s2">" not supported"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dict2spec</span><span class="p">(</span><span class="nb">hash</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="Import.load"><a class="viewcode-back" href="../../.generated/psij.html#psij.serialize.Import.load">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Loads an object from a file."""</span>
+        <span class="n">envelope</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">envelope</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+        <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">envelope</span><span class="p">[</span><span class="s1">'data'</span><span class="p">],</span> <span class="n">target_type</span><span class="o">=</span><span class="n">envelope</span><span class="p">[</span><span class="s1">'type'</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="n">obj</span></div></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ExaWorks Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

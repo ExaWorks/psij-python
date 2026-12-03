@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>psij.launchers package &mdash; PSI/J 0.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/extras.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/extras.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="psij.launchers.scripts package" href="psij.launchers.scripts.html" />
+    <link rel="prev" title="psij.executors.batch package" href="psij.executors.batch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PSI/J
+          </a>
+              <div class="version">
+                0.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">The PSI/J API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api.html#the-job-class-and-its-modifiers">The Job class and its modifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#executors">Executors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#launchers">Launchers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#other-package-contents">Other Package Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api.html#api-reference">API Reference</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="modules.html">src</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="psij.html">psij package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">Developer Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PSI/J</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">The PSI/J API</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">src</a></li>
+          <li class="breadcrumb-item"><a href="psij.html">psij package</a></li>
+      <li class="breadcrumb-item active">psij.launchers package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/.generated/psij.launchers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="psij-launchers-package">
+<h1>psij.launchers package<a class="headerlink" href="#psij-launchers-package" title="Permalink to this headline">¶</a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="psij.launchers.scripts.html">psij.launchers.scripts package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="psij.launchers.scripts.html#module-psij.launchers.scripts">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="module-psij.launchers.aprun">
+<span id="psij-launchers-aprun-module"></span><h2>psij.launchers.aprun module<a class="headerlink" href="#module-psij.launchers.aprun" title="Permalink to this headline">¶</a></h2>
+<p>A module for <code class="docutils literal notranslate"><span class="pre">AprunLauncher</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.aprun.AprunLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AprunLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/aprun.html#AprunLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.aprun.AprunLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches a job using Cobalt’s <code class="docutils literal notranslate"><span class="pre">aprun</span></code>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers.jsrun">
+<span id="psij-launchers-jsrun-module"></span><h2>psij.launchers.jsrun module<a class="headerlink" href="#module-psij.launchers.jsrun" title="Permalink to this headline">¶</a></h2>
+<p>A module for <code class="docutils literal notranslate"><span class="pre">JsrunLauncher</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.jsrun.JsrunLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">JsrunLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/jsrun.html#JsrunLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.jsrun.JsrunLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches a job using LSF’s <code class="docutils literal notranslate"><span class="pre">jsrun</span></code>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers.mpirun">
+<span id="psij-launchers-mpirun-module"></span><h2>psij.launchers.mpirun module<a class="headerlink" href="#module-psij.launchers.mpirun" title="Permalink to this headline">¶</a></h2>
+<p>A module for <cite>MPILauncher</cite>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.mpirun.MPILauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MPILauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/mpirun.html#MPILauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.mpirun.MPILauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches jobs using <code class="docutils literal notranslate"><span class="pre">mpirun</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mpirun</span></code> is a tool provided by
+<a class="reference external" href="https://www.mpi-forum.org/">MPI</a> implementations, such as
+<a class="reference external" href="https://www.open-mpi.org/">Open MPI</a>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers.multiple">
+<span id="psij-launchers-multiple-module"></span><h2>psij.launchers.multiple module<a class="headerlink" href="#module-psij.launchers.multiple" title="Permalink to this headline">¶</a></h2>
+<p>A module containing the <cite>MultipleLauncher</cite>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.multiple.MultipleLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultipleLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">script_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PosixPath('/tmp/tmpnhdtqcaw/0.1.0/src/psij/launchers/scripts/multi_launch.sh')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/multiple.html#MultipleLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.multiple.MultipleLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher" title="psij.launchers.script_based_launcher.ScriptBasedLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScriptBasedLauncher</span></code></a></p>
+<p>A launcher that launches multiple identical copies of the executable.</p>
+<p>The exit code of the job corresponds to the first non-zero exit code encountered in one of the
+executable copies or zero if all invocations of the executable succeed.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p></li>
+<li><p><strong>script_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) – </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.launchers.multiple.MultipleLauncher.get_additional_args">
+<span class="sig-name descname"><span class="pre">get_additional_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/multiple.html#MultipleLauncher.get_additional_args"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.multiple.MultipleLauncher.get_additional_args" title="Permalink to this definition">¶</a></dt>
+<dd><p>See         <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args" title="psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_additional_args()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers.script_based_launcher">
+<span id="psij-launchers-script-based-launcher-module"></span><h2>psij.launchers.script_based_launcher module<a class="headerlink" href="#module-psij.launchers.script_based_launcher" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.script_based_launcher.ScriptBasedLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ScriptBasedLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">script_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.html#psij.job_launcher.Launcher" title="psij.job_launcher.Launcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Launcher</span></code></a></p>
+<p>A launcher that uses a script to start the job, possibly by wrapping it in other tools.</p>
+<p>This launcher is an abstract base class for launchers that wrap the job in a script. The script
+must be a bash script and is invoked with the first four parameters as:</p>
+<ul class="simple">
+<li><p>the job ID</p></li>
+<li><p>a launcher log file, which is taken from the launcher_log_file configuration setting and
+defaults to <cite>/dev/null</cite></p></li>
+<li><p>the pre- and post- launcher scripts, or empty strings if they are not specified</p></li>
+</ul>
+<p>Additional positional arguments to the script can be specified by subclasses by overriding
+the <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args" title="psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_additional_args()</span></code></a> method.</p>
+<p>The remaining arguments to the script are the job executable and arguments.</p>
+<p>A simple script library is provided in scripts/launcher_lib.sh. Its use is optional and it is
+intended to be included at the beginning of a main launcher script using
+<cite>source $(dirname “$0”)/launcher_lib.sh</cite>. It does the following:</p>
+<ul class="simple">
+<li><p>sets ‘-e’ mode (exit on error)</p></li>
+<li><p>sets the variables _PSI_J_JOB_ID, _PSI_J_LOG_FILE, _PSI_J_PRE_LAUNCH, and
+_PSI_J_POST_LAUNCH from the first arguments, as specified above.</p></li>
+<li><p>saves the current stdout and stderr in descriptors 3 and 4, respectively</p></li>
+<li><p>redirects stdout and stderr to the log file, while pre-pending a timestamp and the
+job ID to each line</p></li>
+<li><p>defines the commands “pre_launch” and “post_launch”, which can be invoked by the main
+script.</p></li>
+</ul>
+<p>When invoking the job executable (either directly or through a launch command), it is
+recommended that the stdout and stderr of the job process be redirected to descriptors 3 and 4,
+respectively, such that they can be captured by the entity invoking the launcher rather than
+ending up in a the launcher log file.</p>
+<p>A successful completion of the launcher should be signalled by the launcher by printing the
+string “_PSI_J_LAUNCHER_DONE” to stdout. The launcher can then exit with the exit code returned
+by the launched command. This allows executor to distinguish between a non-zero exit code due to
+application failure or due to a premature launcher failure.</p>
+<p>The actual launcher scripts, as well as the library, are deployed at run-time into the work
+directory, where submit scripts are also generated. This directory is meant to be accessible
+by both the node submitting the job as well as the node launching the job.</p>
+<p>Initializes this launcher.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>script_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) – A path to a script that is invoked as described above.</p></li>
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args">
+<span class="sig-name descname"><span class="pre">get_additional_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args" title="Permalink to this definition">¶</a></dt>
+<dd><p>Returns any additional arguments, after first mandatory four, to be passed to the script.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job that is being launched.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.launchers.script_based_launcher.ScriptBasedLauncher.get_launch_command">
+<span class="sig-name descname"><span class="pre">get_launch_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_launch_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_launcher.Launcher.get_launch_command" title="psij.job_launcher.Launcher.get_launch_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_launch_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>log_file</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.launchers.script_based_launcher.ScriptBasedLauncher.get_launcher_failure_message">
+<span class="sig-name descname"><span class="pre">get_launcher_failure_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_launcher_failure_message" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_launcher.Launcher.get_launcher_failure_message" title="psij.job_launcher.Launcher.get_launcher_failure_message"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_launcher_failure_message()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>output</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.launchers.script_based_launcher.ScriptBasedLauncher.is_launcher_failure">
+<span class="sig-name descname"><span class="pre">is_launcher_failure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.is_launcher_failure" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_launcher.Launcher.is_launcher_failure" title="psij.job_launcher.Launcher.is_launcher_failure"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_launcher_failure()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>output</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers.single">
+<span id="psij-launchers-single-module"></span><h2>psij.launchers.single module<a class="headerlink" href="#module-psij.launchers.single" title="Permalink to this headline">¶</a></h2>
+<p>A module containing the <cite>SingleLauncher</cite>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.single.SingleLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SingleLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/single.html#SingleLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.single.SingleLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher" title="psij.launchers.script_based_launcher.ScriptBasedLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScriptBasedLauncher</span></code></a></p>
+<p>A launcher that launches a single copy of the executable. This is the default launcher.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers.srun">
+<span id="psij-launchers-srun-module"></span><h2>psij.launchers.srun module<a class="headerlink" href="#module-psij.launchers.srun" title="Permalink to this headline">¶</a></h2>
+<p>A module for <cite>MPILauncher</cite>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.srun.SrunLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SrunLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.srun.SrunLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches a job using Slurm’s <code class="docutils literal notranslate"><span class="pre">srun</span></code>.</p>
+<p>See the
+<a class="reference external" href="https://slurm.schedmd.com/overview.html">Slurm Workload Manager</a>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-psij.launchers">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-psij.launchers" title="Permalink to this headline">¶</a></h2>
+<p>This package contains all launcher implementations.</p>
+<p>Launcher implementations must be in this package in order for them to be registered automatically.
+Alternatively, you may register a launcher implementation using
+<a class="reference internal" href="psij.html#psij.job_launcher.Launcher.register_launcher" title="psij.job_launcher.Launcher.register_launcher"><code class="xref py py-func docutils literal notranslate"><span class="pre">psij.job_launcher.Launcher.register_launcher()</span></code></a>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.AprunLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AprunLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/aprun.html#AprunLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.AprunLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches a job using Cobalt’s <code class="docutils literal notranslate"><span class="pre">aprun</span></code>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.JsrunLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">JsrunLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/jsrun.html#JsrunLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.JsrunLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches a job using LSF’s <code class="docutils literal notranslate"><span class="pre">jsrun</span></code>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.MPILauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MPILauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/mpirun.html#MPILauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.MPILauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches jobs using <code class="docutils literal notranslate"><span class="pre">mpirun</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mpirun</span></code> is a tool provided by
+<a class="reference external" href="https://www.mpi-forum.org/">MPI</a> implementations, such as
+<a class="reference external" href="https://www.open-mpi.org/">Open MPI</a>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.MultipleLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultipleLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">script_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PosixPath('/tmp/tmpnhdtqcaw/0.1.0/src/psij/launchers/scripts/multi_launch.sh')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/multiple.html#MultipleLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.MultipleLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher" title="psij.launchers.script_based_launcher.ScriptBasedLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScriptBasedLauncher</span></code></a></p>
+<p>A launcher that launches multiple identical copies of the executable.</p>
+<p>The exit code of the job corresponds to the first non-zero exit code encountered in one of the
+executable copies or zero if all invocations of the executable succeed.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p></li>
+<li><p><strong>script_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) – </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.launchers.MultipleLauncher.get_additional_args">
+<span class="sig-name descname"><span class="pre">get_additional_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/multiple.html#MultipleLauncher.get_additional_args"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.MultipleLauncher.get_additional_args" title="Permalink to this definition">¶</a></dt>
+<dd><p>See         <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args" title="psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_additional_args()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.SingleLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SingleLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/psij/launchers/single.html#SingleLauncher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#psij.launchers.SingleLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.script_based_launcher.ScriptBasedLauncher" title="psij.launchers.script_based_launcher.ScriptBasedLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScriptBasedLauncher</span></code></a></p>
+<p>A launcher that launches a single copy of the executable. This is the default launcher.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.launchers.SrunLauncher">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SrunLauncher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.launchers.SrunLauncher" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#psij.launchers.multiple.MultipleLauncher" title="psij.launchers.multiple.MultipleLauncher"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a></p>
+<p>Launches a job using Slurm’s <code class="docutils literal notranslate"><span class="pre">srun</span></code>.</p>
+<p>See the
+<a class="reference external" href="https://slurm.schedmd.com/overview.html">Slurm Workload Manager</a>.</p>
+<p>Initializes this launcher using an optional configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – An optional configuration.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="psij.executors.batch.html" class="btn btn-neutral float-left" title="psij.executors.batch package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="psij.launchers.scripts.html" class="btn btn-neutral float-right" title="psij.launchers.scripts package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ExaWorks Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

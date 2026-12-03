@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>psij.executors package &mdash; PSI/J 0.0.1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/extras.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/extras.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="psij.executors.batch package" href="psij.executors.batch.html" />
+    <link rel="prev" title="psij package" href="psij.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            PSI/J
+          </a>
+              <div class="version">
+                0.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_guide.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">The PSI/J API</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api.html#the-job-class-and-its-modifiers">The Job Class and Its Modifiers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#executors">Executors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#launchers">Launchers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#other-package-contents">Other Package Contents</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api.html#api-reference">API Reference</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="modules.html">src</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="psij.html">psij package</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">Developer Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">PSI/J</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api.html">The PSI/J API</a></li>
+          <li class="breadcrumb-item"><a href="modules.html">src</a></li>
+          <li class="breadcrumb-item"><a href="psij.html">psij package</a></li>
+      <li class="breadcrumb-item active">psij.executors package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/.generated/psij.executors.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="psij-executors-package">
+<h1>psij.executors package<a class="headerlink" href="#psij-executors-package" title="Permalink to this headline">¶</a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="psij.executors.batch.html">psij.executors.batch package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.batch_scheduler_executor">psij.executors.batch.batch_scheduler_executor module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.cobalt">psij.executors.batch.cobalt module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.escape_functions">psij.executors.batch.escape_functions module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.lsf">psij.executors.batch.lsf module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.pbspro">psij.executors.batch.pbspro module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.script_generator">psij.executors.batch.script_generator module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.slurm">psij.executors.batch.slurm module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch.template_function_library">psij.executors.batch.template_function_library module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="psij.executors.batch.html#module-psij.executors.batch">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="module-psij.executors.flux">
+<span id="psij-executors-flux-module"></span><h2>psij.executors.flux module<a class="headerlink" href="#module-psij.executors.flux" title="Permalink to this headline">¶</a></h2>
+<p>This module contains the Flux <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a>.</p>
+<p>Implementation references:
+github.com/flux-framework/flux-core/blob/master/src/bindings/python/flux/job/executor.py
+flux-framework.readthedocs.io/projects/flux-core/en/latest/python/job_submission.html#the-fluxexecutor-interface</p>
+<p>Events and state transitions:
+github.com/flux-framework/rfc/blob/master/spec_21.rst</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.flux.FluxJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FluxJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.flux.FluxJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor" title="psij.job_executor.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a></p>
+<p>A <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a> for the Flux scheduler.</p>
+<p>The <a class="reference external" href="http://flux-framework.org/">Flux resource manager framework</a> is
+deployed and used on a per-user basis at many sites, and is slated to become
+the system-level resource manager at LLNL.</p>
+<p>Uses Flux’s python library/bindings to submit, monitor, and manipulate jobs.</p>
+<p>Initializes a <cite>FluxJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – Not used, but required by the spec for automatic initialization.</p></li>
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.html#psij.job_executor_config.JobExecutorConfig" title="psij.job_executor_config.JobExecutorConfig"><em>JobExecutorConfig</em></a><em>]</em>) – The <cite>FluxJobExecutor</cite> does not have any configuration options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.flux.FluxJobExecutor.attach">
+<span class="sig-name descname"><span class="pre">attach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.flux.FluxJobExecutor.attach" title="Permalink to this definition">¶</a></dt>
+<dd><p>Attaches a job to a process.</p>
+<p>The job must be in the <a class="reference internal" href="psij.html#psij.JobState.NEW" title="psij.JobState.NEW"><code class="xref py py-attr docutils literal notranslate"><span class="pre">NEW</span></code></a> state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to attach.</p></li>
+<li><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The native ID of the process to attached to, as
+obtained through <a class="reference internal" href="#psij.executors.flux.FluxJobExecutor.list" title="psij.executors.flux.FluxJobExecutor.list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a> method.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.flux.FluxJobExecutor.cancel">
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.flux.FluxJobExecutor.cancel" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor.cancel" title="psij.job_executor.JobExecutor.cancel"><code class="xref py py-func docutils literal notranslate"><span class="pre">cancel()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.flux.FluxJobExecutor.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.flux.FluxJobExecutor.list" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor.list" title="psij.job_executor.JobExecutor.list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a>.</p>
+<p>Return a list of ids representing jobs that are running on the
+underlying implementation - in this case Flux job IDs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The list of known tasks.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.flux.FluxJobExecutor.submit">
+<span class="sig-name descname"><span class="pre">submit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.flux.FluxJobExecutor.submit" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor.submit" title="psij.job_executor.JobExecutor.submit"><code class="xref py py-func docutils literal notranslate"><span class="pre">submit()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-psij.executors.local">
+<span id="psij-executors-local-module"></span><h2>psij.executors.local module<a class="headerlink" href="#module-psij.executors.local" title="Permalink to this headline">¶</a></h2>
+<p>This module contains the local <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.local.LocalJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LocalJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.local.LocalJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor" title="psij.job_executor.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a></p>
+<p>A job executor that runs jobs locally using <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>.</p>
+<p>This job executor is intended to be used when there is no resource manager, only
+the operating system. Or when there is a resource manager, but it should be ignored.</p>
+<p>Limitations: in Linux, attached jobs always appear to complete with a zero exit code regardless
+of the actual exit code.</p>
+<p>Initializes a <cite>LocalJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – Not used, but required by the spec for automatic initialization.</p></li>
+<li><p><strong>config</strong> (<a class="reference internal" href="psij.html#psij.JobExecutorConfig" title="psij.JobExecutorConfig"><em>JobExecutorConfig</em></a>) – The <cite>LocalJobExecutor</cite> does not have any configuration options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.local.LocalJobExecutor.attach">
+<span class="sig-name descname"><span class="pre">attach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.local.LocalJobExecutor.attach" title="Permalink to this definition">¶</a></dt>
+<dd><p>Attaches a job to a process.</p>
+<p>The job must be in the <a class="reference internal" href="psij.html#psij.JobState.NEW" title="psij.JobState.NEW"><code class="xref py py-attr docutils literal notranslate"><span class="pre">NEW</span></code></a> state. The exit code of the attached job
+will not be available upon completion and a zero exit code will always be returned for jobs
+attached by the <cite>LocalJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to attach.</p></li>
+<li><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The native ID of the process to attached to, as obtained through
+<a class="reference internal" href="#psij.executors.LocalJobExecutor.list" title="psij.executors.LocalJobExecutor.list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a> method.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.local.LocalJobExecutor.cancel">
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.local.LocalJobExecutor.cancel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Cancels a job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to cancel.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.local.LocalJobExecutor.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.local.LocalJobExecutor.list" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a list of ids representing jobs that are running on the underlying implementation.</p>
+<p>Specifically for the <cite>LocalJobExecutor</cite>, this returns a list of <cite>~psij.NativeId</cite> objects
+corresponding to the processes running under the current user on the local machine. These
+processes need not correspond to jobs statrted by calling the <cite>submit()</cite> method of an
+instance of a <cite>LocalJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The list of <cite>~psij.NativeId</cite> objects corresponding to the current user’s
+processes running locally.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.local.LocalJobExecutor.submit">
+<span class="sig-name descname"><span class="pre">submit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.local.LocalJobExecutor.submit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Submits the specified <a class="reference internal" href="psij.html#psij.Job" title="psij.Job"><code class="xref py py-class docutils literal notranslate"><span class="pre">Job</span></code></a> to be run locally.</p>
+<p>Successful return of this method indicates that the job has been started locally and all
+changes in the job status, including failures, are reported using notifications. If the job
+specification is invalid, an <a class="reference internal" href="psij.html#psij.InvalidJobException" title="psij.InvalidJobException"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidJobException</span></code></a> is thrown. If
+the actual submission fails for reasons outside the validity of the job,
+a <a class="reference internal" href="psij.html#psij.SubmitException" title="psij.SubmitException"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubmitException</span></code></a> is thrown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to be submitted.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-psij.executors.rp">
+<span id="psij-executors-rp-module"></span><h2>psij.executors.rp module<a class="headerlink" href="#module-psij.executors.rp" title="Permalink to this headline">¶</a></h2>
+<p>This module contains the RP <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.rp.RPJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">RPJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.rp.RPJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor" title="psij.job_executor.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a></p>
+<p>A job executor that runs jobs via radical.pilot.</p>
+<p>The <a class="reference external" href="https://radical-cybertools.github.io/radical-pilot/">RADICAL Pilot system</a>.</p>
+<p>Initializes a <cite>RPJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – Not used, but required by the spec for automatic initialization.</p></li>
+<li><p><strong>config</strong> (<a class="reference internal" href="psij.html#psij.JobExecutorConfig" title="psij.JobExecutorConfig"><em>JobExecutorConfig</em></a>) – The <cite>RPJobExecutor</cite> does not have any configuration options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.rp.RPJobExecutor.attach">
+<span class="sig-name descname"><span class="pre">attach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.rp.RPJobExecutor.attach" title="Permalink to this definition">¶</a></dt>
+<dd><p>Attaches a job to a process.</p>
+<p>The job must be in the <a class="reference internal" href="psij.html#psij.job_state.JobState.NEW" title="psij.job_state.JobState.NEW"><code class="xref py py-attr docutils literal notranslate"><span class="pre">NEW</span></code></a> state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to attach.</p></li>
+<li><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The native ID of the process to attached to, as
+obtained through <a class="reference internal" href="#psij.executors.rp.RPJobExecutor.list" title="psij.executors.rp.RPJobExecutor.list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a> method.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.rp.RPJobExecutor.cancel">
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.rp.RPJobExecutor.cancel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Cancels a job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to cancel.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.rp.RPJobExecutor.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.rp.RPJobExecutor.list" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor.list" title="psij.job_executor.JobExecutor.list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a>.</p>
+<p>Return a list of ids representing jobs that are running on the
+underlying implementation - in this case RP task IDs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The list of known tasks.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.rp.RPJobExecutor.submit">
+<span class="sig-name descname"><span class="pre">submit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.rp.RPJobExecutor.submit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Submits the specified <a class="reference internal" href="psij.html#psij.Job" title="psij.Job"><code class="xref py py-class docutils literal notranslate"><span class="pre">Job</span></code></a> to the pilot.</p>
+<p>Successful return of this method indicates that the job has been
+submitted to RP and all changes in the job status, including failures,
+are reported using notifications. If the job specification is invalid,
+an <a class="reference internal" href="psij.html#psij.InvalidJobException" title="psij.InvalidJobException"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidJobException</span></code></a> is thrown. If the actual
+submission fails for reasons outside the validity of the job,
+a <a class="reference internal" href="psij.html#psij.SubmitException" title="psij.SubmitException"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubmitException</span></code></a> is thrown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to be submitted.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-psij.executors">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-psij.executors" title="Permalink to this headline">¶</a></h2>
+<p>A package containing <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">psij.JobExecutor</span></code></a> implementations.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CobaltJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">BatchSchedulerExecutor</span></code></a></p>
+<p>A <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a> for the Cobalt Workload Manager.</p>
+<p>The <a class="reference external" href="https://xgitlab.cels.anl.gov/aig-public/cobalt">Cobalt HPC Job Scheduler</a>,
+is used by <a class="reference external" href="www.anl.gov">Argonne’s</a> <a class="reference external" href="www.alcf.anl.gov">ALCF</a> systems.</p>
+<p>Uses the <code class="docutils literal notranslate"><span class="pre">qsub</span></code>, <code class="docutils literal notranslate"><span class="pre">qstat</span></code>, and <code class="docutils literal notranslate"><span class="pre">qdel</span></code> commands, respectively, to submit,
+monitor, and cancel jobs.</p>
+<p>Creates a batch script with #COBALT directives when submitting a job.</p>
+<p>Initializes a <a class="reference internal" href="#psij.executors.CobaltJobExecutor" title="psij.executors.CobaltJobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">CobaltJobExecutor</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p></li>
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.cobalt.CobaltExecutorConfig" title="psij.executors.batch.cobalt.CobaltExecutorConfig"><em>CobaltExecutorConfig</em></a><em>]</em>) – </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.generate_submit_script">
+<span class="sig-name descname"><span class="pre">generate_submit_script</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submit_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.generate_submit_script" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script"><code class="xref py py-meth docutils literal notranslate"><span class="pre">generate_submit_script()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>context</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><em>Dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>]</em>) – </p></li>
+<li><p><strong>submit_file</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TextIO" title="(in Python v3.15)"><em>TextIO</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.get_cancel_command">
+<span class="sig-name descname"><span class="pre">get_cancel_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.get_cancel_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_cancel_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.get_status_command">
+<span class="sig-name descname"><span class="pre">get_status_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native_ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.get_status_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_status_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>native_ids</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Collection" title="(in Python v3.15)"><em>Collection</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.get_submit_command">
+<span class="sig-name descname"><span class="pre">get_submit_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submit_file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.get_submit_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_submit_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>submit_file_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.job_id_from_submit_output">
+<span class="sig-name descname"><span class="pre">job_id_from_submit_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.job_id_from_submit_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">job_id_from_submit_output()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.parse_status_output">
+<span class="sig-name descname"><span class="pre">parse_status_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exit_code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.parse_status_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">parse_status_output()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exit_code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – </p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><em>Dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference internal" href="psij.html#psij.job_status.JobStatus" title="psij.job_status.JobStatus"><em>JobStatus</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.CobaltJobExecutor.process_cancel_command_output">
+<span class="sig-name descname"><span class="pre">process_cancel_command_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exit_code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.CobaltJobExecutor.process_cancel_command_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_cancel_command_output()</span></code></a>.</p>
+<p>This should be unnecessary because <cite>qdel</cite> only seems to fail on
+non-integer job IDs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exit_code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – </p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.LocalJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LocalJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LocalJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.html#psij.job_executor.JobExecutor" title="psij.job_executor.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a></p>
+<p>A job executor that runs jobs locally using <a class="reference external" href="https://docs.python.org/3/library/subprocess.html#subprocess.Popen" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">subprocess.Popen</span></code></a>.</p>
+<p>This job executor is intended to be used when there is no resource manager, only
+the operating system. Or when there is a resource manager, but it should be ignored.</p>
+<p>Limitations: in Linux, attached jobs always appear to complete with a zero exit code regardless
+of the actual exit code.</p>
+<p>Initializes a <cite>LocalJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – Not used, but required by the spec for automatic initialization.</p></li>
+<li><p><strong>config</strong> (<a class="reference internal" href="psij.html#psij.JobExecutorConfig" title="psij.JobExecutorConfig"><em>JobExecutorConfig</em></a>) – The <cite>LocalJobExecutor</cite> does not have any configuration options.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LocalJobExecutor.attach">
+<span class="sig-name descname"><span class="pre">attach</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LocalJobExecutor.attach" title="Permalink to this definition">¶</a></dt>
+<dd><p>Attaches a job to a process.</p>
+<p>The job must be in the <a class="reference internal" href="psij.html#psij.JobState.NEW" title="psij.JobState.NEW"><code class="xref py py-attr docutils literal notranslate"><span class="pre">NEW</span></code></a> state. The exit code of the attached job
+will not be available upon completion and a zero exit code will always be returned for jobs
+attached by the <cite>LocalJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to attach.</p></li>
+<li><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The native ID of the process to attached to, as obtained through
+<a class="reference internal" href="#psij.executors.LocalJobExecutor.list" title="psij.executors.LocalJobExecutor.list"><code class="xref py py-func docutils literal notranslate"><span class="pre">list()</span></code></a> method.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LocalJobExecutor.cancel">
+<span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LocalJobExecutor.cancel" title="Permalink to this definition">¶</a></dt>
+<dd><p>Cancels a job.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to cancel.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LocalJobExecutor.list">
+<span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LocalJobExecutor.list" title="Permalink to this definition">¶</a></dt>
+<dd><p>Return a list of ids representing jobs that are running on the underlying implementation.</p>
+<p>Specifically for the <cite>LocalJobExecutor</cite>, this returns a list of <cite>~psij.NativeId</cite> objects
+corresponding to the processes running under the current user on the local machine. These
+processes need not correspond to jobs statrted by calling the <cite>submit()</cite> method of an
+instance of a <cite>LocalJobExecutor</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p>The list of <cite>~psij.NativeId</cite> objects corresponding to the current user’s
+processes running locally.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LocalJobExecutor.submit">
+<span class="sig-name descname"><span class="pre">submit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LocalJobExecutor.submit" title="Permalink to this definition">¶</a></dt>
+<dd><p>Submits the specified <a class="reference internal" href="psij.html#psij.Job" title="psij.Job"><code class="xref py py-class docutils literal notranslate"><span class="pre">Job</span></code></a> to be run locally.</p>
+<p>Successful return of this method indicates that the job has been started locally and all
+changes in the job status, including failures, are reported using notifications. If the job
+specification is invalid, an <a class="reference internal" href="psij.html#psij.InvalidJobException" title="psij.InvalidJobException"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidJobException</span></code></a> is thrown. If
+the actual submission fails for reasons outside the validity of the job,
+a <a class="reference internal" href="psij.html#psij.SubmitException" title="psij.SubmitException"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubmitException</span></code></a> is thrown.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – The job to be submitted.</p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LsfJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">BatchSchedulerExecutor</span></code></a></p>
+<p>A <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a> for the LSF Workload Manager.</p>
+<p>The <a class="reference external" href="https://www.ibm.com/docs/en/spectrum-lsf">IBM Spectrum LSF workload manager</a>
+is the system resource manager on LLNL’s Sierra and Lassen, and ORNL’s Summit.</p>
+<p>Uses the ‘bsub’, ‘bjobs’, and ‘bkill’ commands, respectively, to submit,
+monitor, and cancel jobs.</p>
+<p>Creates a batch script with #BSUB directives when submitting a job.</p>
+<p>Initializes a <a class="reference internal" href="#psij.executors.LsfJobExecutor" title="psij.executors.LsfJobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">LsfJobExecutor</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p></li>
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.lsf.LsfExecutorConfig" title="psij.executors.batch.lsf.LsfExecutorConfig"><em>LsfExecutorConfig</em></a><em>]</em>) – </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.generate_submit_script">
+<span class="sig-name descname"><span class="pre">generate_submit_script</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submit_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.generate_submit_script" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script"><code class="xref py py-meth docutils literal notranslate"><span class="pre">generate_submit_script()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>context</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><em>Dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>]</em>) – </p></li>
+<li><p><strong>submit_file</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TextIO" title="(in Python v3.15)"><em>TextIO</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.get_cancel_command">
+<span class="sig-name descname"><span class="pre">get_cancel_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.get_cancel_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_cancel_command()</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bkill</span></code> will exit with an error set if the job does not exist
+or has already finished.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.get_status_command">
+<span class="sig-name descname"><span class="pre">get_status_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native_ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.get_status_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_status_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>native_ids</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Collection" title="(in Python v3.15)"><em>Collection</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.get_submit_command">
+<span class="sig-name descname"><span class="pre">get_submit_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submit_file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.get_submit_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_submit_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>submit_file_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.job_id_from_submit_output">
+<span class="sig-name descname"><span class="pre">job_id_from_submit_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.job_id_from_submit_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">job_id_from_submit_output()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.parse_status_output">
+<span class="sig-name descname"><span class="pre">parse_status_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exit_code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.parse_status_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">parse_status_output()</span></code></a>.</p>
+<p>Iterate through the RECORDS entry, grabbing JOBID and STAT entries, as well
+as any state-change reasons if present.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exit_code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – </p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><em>Dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference internal" href="psij.html#psij.job_status.JobStatus" title="psij.job_status.JobStatus"><em>JobStatus</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.LsfJobExecutor.process_cancel_command_output">
+<span class="sig-name descname"><span class="pre">process_cancel_command_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exit_code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.LsfJobExecutor.process_cancel_command_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_cancel_command_output()</span></code></a>.</p>
+<p>Check if the error was raised only because a job already exited.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exit_code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – </p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SlurmJobExecutor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">BatchSchedulerExecutor</span></code></a></p>
+<p>A <a class="reference internal" href="psij.html#psij.JobExecutor" title="psij.JobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">JobExecutor</span></code></a> for the Slurm Workload Manager.</p>
+<p>The <a class="reference external" href="https://slurm.schedmd.com/overview.html">Slurm Workload Manager</a> is a
+widely used resource manager running on machines such as
+NERSC’s Perlmutter, as well as a variety of LLNL machines.</p>
+<p>Uses the ‘sbatch’, ‘squeue’, and ‘scancel’ commands, respectively, to submit,
+monitor, and cancel jobs.</p>
+<p>Creates a batch script with #SBATCH directives when submitting a job.</p>
+<p>Initializes a <a class="reference internal" href="#psij.executors.SlurmJobExecutor" title="psij.executors.SlurmJobExecutor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SlurmJobExecutor</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p></li>
+<li><p><strong>config</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" title="(in Python v3.15)"><em>Optional</em></a><em>[</em><a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.slurm.SlurmExecutorConfig" title="psij.executors.batch.slurm.SlurmExecutorConfig"><em>SlurmExecutorConfig</em></a><em>]</em>) – </p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.generate_submit_script">
+<span class="sig-name descname"><span class="pre">generate_submit_script</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submit_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.generate_submit_script" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script"><code class="xref py py-meth docutils literal notranslate"><span class="pre">generate_submit_script()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>context</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><em>Dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a><em>]</em>) – </p></li>
+<li><p><strong>submit_file</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TextIO" title="(in Python v3.15)"><em>TextIO</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.get_cancel_command">
+<span class="sig-name descname"><span class="pre">get_cancel_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.get_cancel_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_cancel_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>native_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.get_status_command">
+<span class="sig-name descname"><span class="pre">get_status_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">native_ids</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.get_status_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_status_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>native_ids</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Collection" title="(in Python v3.15)"><em>Collection</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.get_submit_command">
+<span class="sig-name descname"><span class="pre">get_submit_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">submit_file_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.get_submit_command" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_submit_command()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>job</strong> (<a class="reference internal" href="psij.html#psij.job.Job" title="psij.job.Job"><em>Job</em></a>) – </p></li>
+<li><p><strong>submit_file_path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><em>List</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.job_id_from_submit_output">
+<span class="sig-name descname"><span class="pre">job_id_from_submit_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.job_id_from_submit_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">job_id_from_submit_output()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.parse_status_output">
+<span class="sig-name descname"><span class="pre">parse_status_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exit_code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.parse_status_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">parse_status_output()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exit_code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – </p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><em>Dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference internal" href="psij.html#psij.job_status.JobStatus" title="psij.job_status.JobStatus"><em>JobStatus</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="psij.executors.SlurmJobExecutor.process_cancel_command_output">
+<span class="sig-name descname"><span class="pre">process_cancel_command_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">exit_code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psij.executors.SlurmJobExecutor.process_cancel_command_output" title="Permalink to this definition">¶</a></dt>
+<dd><p>See <a class="reference internal" href="psij.executors.batch.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output" title="psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_cancel_command_output()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>exit_code</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – </p></li>
+<li><p><strong>out</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – </p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type</dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="psij.html" class="btn btn-neutral float-left" title="psij package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="psij.executors.batch.html" class="btn btn-neutral float-right" title="psij.executors.batch package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ExaWorks Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

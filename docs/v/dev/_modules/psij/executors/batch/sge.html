@@ -1,0 +1,604 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>psij.executors.batch.sge &#8212; PSI/J</title>
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/cloud.css?v=f9ae72be" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/extras.css?v=11aa828b" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
+        <link rel="stylesheet" href="/psij-python/theme-4.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans&family=Saira:wght@300;400&family=Nunito+Sans:wght@300;400" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue-router/2.0.3/vue-router.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/highlight.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/psij-python/style.css?id=2">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/base16/tender.min.css">
+    <script src="https://kit.fontawesome.com/0f2ef02e2b.js" crossorigin="anonymous"></script>
+    <script src="/psij-python/versions.js"></script>
+    <script src="/psij-python/versioning.js"></script>
+    
+    
+    
+    <script src="../../../../_static/documentation_options.js?v=0e439607"></script>
+    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/extras.js?v=8e15c02d"></script>
+
+    
+    
+     
+        <script src="../../../../_static/jquery.cookie.js"></script>
+    
+
+    
+     
+        <script src="../../../../_static/cloud.base.js"></script>
+    
+
+    
+     
+        <script src="../../../../_static/cloud.js"></script>
+    
+
+
+    <link rel="icon" href="../../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head><body>
+    <v-app id="psij-app" class="psij-docs">
+                <v-app-bar elevation="4" height="48pt" fixed elevate-on-scroll width="100%">
+            <v-tabs v-model="maintabs">
+                <v-tab key="index"><a href="/psij-python/index.html"><div class="psij-font logo">PSI/J</div></a></v-tab>
+                <v-tab key="install"><a href="/psij-python/install.html">Install</a></v-tab>
+                <v-tab key="docs"><a href="/psij-python/docs">Documentation</a></v-tab>
+                <v-tab key="resources"><a href="/psij-python/resources.html">Resources</a></v-tab>
+                <v-tab key="about"><a href="/psij-python/about.html">About</a></v-tab>
+            </v-tabs>
+   
+            <div class="slack-link navbar-link">
+                <a href="https://join.slack.com/t/exaworks/shared_invite/zt-gttapi1i-GSaiHd8Q0h7uKyZnIqAUwQ"
+                    target="_blank"><i class="fab fa-slack"></i></a>&nbsp;&nbsp;
+            </div>
+            <div class="gh-link navbar-link">
+                <a href="https://github.com/exaworks" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </v-app-bar>
+
+        <div id="top-spacer"></div>
+        
+
+    <div class="relbar-top">
+        
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> &nbsp; &nbsp;</li>
+    <li><a href="../../../../index.html">PSI/J</a>            <div id="version-selector">
+                <v-select :items="getSortedVersionLabels()" @change="setVersion" v-model="version"></v-select>
+            </div> &#187;</li>
+
+          <li class="nav-item nav-item-1"><a href="../../../index.html" accesskey="U">Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">psij.executors.batch.sge</a></li> 
+      </ul>
+    </div>
+    </div>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for psij.executors.batch.sge</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Defines the SGEJobExecutor class and its config class.&quot;&quot;&quot;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">RLock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Collection</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">IO</span><span class="p">,</span> <span class="n">Set</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij</span><span class="w"> </span><span class="kn">import</span> <span class="n">Job</span><span class="p">,</span> <span class="n">JobStatus</span><span class="p">,</span> <span class="n">JobState</span><span class="p">,</span> <span class="n">SubmitException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.executors.batch.batch_scheduler_executor</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchSchedulerExecutor</span><span class="p">,</span> \
+    <span class="n">BatchSchedulerExecutorConfig</span><span class="p">,</span> <span class="n">check_status_exit_code</span><span class="p">,</span> <span class="n">InvalidJobStateError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.executors.batch.script_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemplatedScriptGenerator</span>
+
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="n">_QSUB_COMMAND</span> <span class="o">=</span> <span class="s1">&#39;qsub&#39;</span>
+<span class="n">_QSTAT_COMMAND</span> <span class="o">=</span> <span class="s1">&#39;qstat&#39;</span>
+<span class="n">_QDEL_COMMAND</span> <span class="o">=</span> <span class="s1">&#39;qdel&#39;</span>
+
+<span class="n">_QDEL_FAILURE_REGEX</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(does not exist)|(has already been deleted)&#39;</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+
+<span class="n">_PE_ENV_VAR</span> <span class="o">=</span> <span class="s1">&#39;PSIJ_SGE_PE&#39;</span>
+
+<span class="c1"># characters SGE does not allow in job names (see qsub(1), -N); whitespace is also replaced</span>
+<span class="c1"># since the name is rendered as a directive argument</span>
+<span class="n">_INVALID_NAME_CHARS</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[/:@</span><span class="se">\\</span><span class="s1">*?\s]&#39;</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sanitize_job_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="c1"># the name defaults to the executable path, so use its last component</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">_INVALID_NAME_CHARS</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">name</span> <span class="ow">or</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="SGEExecutorConfig">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEExecutorConfig">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SGEExecutorConfig</span><span class="p">(</span><span class="n">BatchSchedulerExecutorConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A configuration class for the Son of Grid Engine executor.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">launcher_log_file</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">work_directory</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">queue_polling_interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
+                 <span class="n">initial_queue_polling_delay</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                 <span class="n">queue_polling_error_threshold</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+                 <span class="n">keep_files</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                 <span class="n">parallel_environment</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">memory_resource</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;h_vmem&#39;</span><span class="p">,</span>
+                 <span class="n">exclusive_resource</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;exclusive&#39;</span><span class="p">,</span>
+                 <span class="n">gpu_resource</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">gpu_per_slot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        launcher_log_file</span>
+<span class="sd">            See :class:`.BatchSchedulerExecutorConfig`.</span>
+<span class="sd">        work_directory</span>
+<span class="sd">            See :class:`.BatchSchedulerExecutorConfig`.</span>
+<span class="sd">        queue_polling_interval</span>
+<span class="sd">            See :class:`.BatchSchedulerExecutorConfig`.</span>
+<span class="sd">        initial_queue_polling_delay</span>
+<span class="sd">            See :class:`.BatchSchedulerExecutorConfig`.</span>
+<span class="sd">        queue_polling_error_threshold</span>
+<span class="sd">            See :class:`.BatchSchedulerExecutorConfig`.</span>
+<span class="sd">        keep_files</span>
+<span class="sd">            See :class:`.BatchSchedulerExecutorConfig`.</span>
+<span class="sd">        parallel_environment</span>
+<span class="sd">            The name of the Grid Engine parallel environment used to request multiple slots</span>
+<span class="sd">            (i.e., ``#$ -pe &lt;parallel_environment&gt; &lt;slots&gt;``). Parallel environment names are</span>
+<span class="sd">            site-specific. If not specified, the value of the ``PSIJ_SGE_PE`` environment</span>
+<span class="sd">            variable is used. If neither is set, no parallel environment is requested and jobs</span>
+<span class="sd">            receive a single slot.</span>
+<span class="sd">        memory_resource</span>
+<span class="sd">            The name of the (per-slot) resource used to request memory. Defaults to ``h_vmem``.</span>
+<span class="sd">        exclusive_resource</span>
+<span class="sd">            The name of the boolean resource used to request exclusive node access. Defaults to</span>
+<span class="sd">            ``exclusive``.</span>
+<span class="sd">        gpu_resource</span>
+<span class="sd">            The name of the consumable resource used to request GPUs (e.g., ``gpu`` or</span>
+<span class="sd">            ``ngpus``). GPU resource names are site-specific, so this has no default; if it is</span>
+<span class="sd">            not set, GPU requests are not passed to the scheduler and a warning is logged.</span>
+<span class="sd">        gpu_per_slot</span>
+<span class="sd">            Whether the GPU resource is consumed per slot (``YES`` in the consumable column of</span>
+<span class="sd">            ``qconf -sc``) or per job (``JOB``, the default here). If per slot, the executor</span>
+<span class="sd">            divides the job&#39;s total GPU count by the number of slots, rounding up. The default</span>
+<span class="sd">            is per job because getting it wrong that way over-requests GPUs, which fails</span>
+<span class="sd">            visibly, whereas wrongly assuming per slot under-requests them silently.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">launcher_log_file</span><span class="p">,</span> <span class="n">work_directory</span><span class="p">,</span> <span class="n">queue_polling_interval</span><span class="p">,</span>
+                         <span class="n">initial_queue_polling_delay</span><span class="p">,</span> <span class="n">queue_polling_error_threshold</span><span class="p">,</span> <span class="n">keep_files</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">parallel_environment</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">parallel_environment</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_PE_ENV_VAR</span><span class="p">)</span> <span class="ow">or</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parallel_environment</span> <span class="o">=</span> <span class="n">parallel_environment</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">memory_resource</span> <span class="o">=</span> <span class="n">memory_resource</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">exclusive_resource</span> <span class="o">=</span> <span class="n">exclusive_resource</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gpu_resource</span> <span class="o">=</span> <span class="n">gpu_resource</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gpu_per_slot</span> <span class="o">=</span> <span class="n">gpu_per_slot</span></div>
+
+
+
+<div class="viewcode-block" id="SGEJobExecutor">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SGEJobExecutor</span><span class="p">(</span><span class="n">BatchSchedulerExecutor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A :class:`~psij.JobExecutor` for Son of Grid Engine and compatible schedulers.</span>
+
+<span class="sd">    `Son of Grid Engine &lt;https://arc.liv.ac.uk/trac/SGE&gt;`_ is a community-maintained</span>
+<span class="sd">    descendant of Sun Grid Engine.</span>
+
+<span class="sd">    Uses the ``qsub``, ``qstat``, and ``qdel`` commands, respectively, to submit,</span>
+<span class="sd">    monitor, and cancel jobs.</span>
+
+<span class="sd">    Creates a batch script with ``#$`` directives when submitting a job. Multi-slot jobs</span>
+<span class="sd">    require a parallel environment, which can be specified using</span>
+<span class="sd">    the ``parallel_environment`` argument of :class:`SGEExecutorConfig` or the ``PSIJ_SGE_PE``</span>
+<span class="sd">    environment variable.</span>
+
+<span class="sd">    Renders all custom attributes of the form ``sge.&lt;name&gt;`` into the corresponding</span>
+<span class="sd">    directive. For example, setting</span>
+<span class="sd">    ``job.spec.attributes.custom_attributes[&#39;sge.P&#39;] = &#39;myproject&#39;`` results in a</span>
+<span class="sd">    ``#$ -P myproject`` directive being placed in the submit script. The ``sge.pe`` custom</span>
+<span class="sd">    attribute is treated specially: it names the parallel environment to use for that job</span>
+<span class="sd">    (e.g., ``&#39;orte&#39;``), overriding the configured one, with the slot count still derived from</span>
+<span class="sd">    the job&#39;s resources.</span>
+
+<span class="sd">    Slots correspond to CPU cores, so the executor requests</span>
+<span class="sd">    ``process_count * cpu_cores_per_process`` slots. Memory is requested per slot, using the</span>
+<span class="sd">    ``memory_resource`` configured in :class:`SGEExecutorConfig`. GPUs are requested only if</span>
+<span class="sd">    ``gpu_resource`` is configured, since GPU resource names vary between sites.</span>
+
+<span class="sd">    Grid Engine has no direct way to request a number of nodes. The PE&#39;s ``allocation_rule``</span>
+<span class="sd">    (see ``qconf -sp &lt;pe&gt;``) decides how those slots are spread across hosts. For example,</span>
+<span class="sd">    ``$pe_slots`` places all slots on one host, and a fixed integer rule places exactly that</span>
+<span class="sd">    many slots on each host. ``node_count`` and ``processes_per_node`` are therefore only</span>
+<span class="sd">    honored if the chosen PE&#39;s allocation rule matches them.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">SGEExecutorConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        url</span>
+<span class="sd">            Not used, but required by the spec for automatic initialization.</span>
+<span class="sd">        config</span>
+<span class="sd">            An optional configuration for this executor.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">SGEExecutorConfig</span><span class="p">()</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">generator</span> <span class="o">=</span> <span class="n">TemplatedScriptGenerator</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">&#39;sge&#39;</span>
+                                                  <span class="o">/</span> <span class="s1">&#39;sge.mustache&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_canceled</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_canceled_lock</span> <span class="o">=</span> <span class="n">RLock</span><span class="p">()</span>
+
+    <span class="c1"># Submit methods</span>
+
+<div class="viewcode-block" id="SGEJobExecutor.generate_submit_script">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.generate_submit_script">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_submit_script</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+                               <span class="n">submit_file</span><span class="p">:</span> <span class="n">IO</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.generate_submit_script`.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">generator</span><span class="o">.</span><span class="n">generate_submit_script</span><span class="p">(</span><span class="n">job</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">submit_file</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create_script_context</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+        <span class="n">ctx</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_create_script_context</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">job</span><span class="o">.</span><span class="n">spec</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="c1"># Executor modules may be loaded more than once by the plugin system, so an</span>
+        <span class="c1"># SGEExecutorConfig passed by the user may not be an instance of this module&#39;s class.</span>
+        <span class="c1"># It may also be a generic config. Read the SGE-specific settings by duck typing.</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">pe</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s1">&#39;parallel_environment&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_PE_ENV_VAR</span><span class="p">)</span> <span class="ow">or</span> <span class="kc">None</span>
+
+        <span class="n">sge</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">&#39;job_name&#39;</span><span class="p">:</span> <span class="n">_sanitize_job_name</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
+            <span class="s1">&#39;memory_resource&#39;</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s1">&#39;memory_resource&#39;</span><span class="p">,</span> <span class="s1">&#39;h_vmem&#39;</span><span class="p">),</span>
+            <span class="s1">&#39;exclusive_resource&#39;</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s1">&#39;exclusive_resource&#39;</span><span class="p">,</span> <span class="s1">&#39;exclusive&#39;</span><span class="p">),</span>
+        <span class="p">}</span>
+
+        <span class="c1"># a per-job &#39;sge.pe&#39; custom attribute names the parallel environment to use instead of</span>
+        <span class="c1"># the configured one; it is consumed here rather than rendered as a raw directive</span>
+        <span class="n">custom</span> <span class="o">=</span> <span class="n">ctx</span><span class="p">[</span><span class="s1">&#39;custom_attributes&#39;</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">custom</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
+        <span class="n">sge_attrs</span> <span class="o">=</span> <span class="n">custom</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;sge&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sge_attrs</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">sge_attrs</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="s1">&#39;key&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;pe&#39;</span><span class="p">]:</span>
+                <span class="n">pe</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">attr</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">])</span>
+                <span class="n">sge_attrs</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">attr</span><span class="p">)</span>
+
+        <span class="n">res</span> <span class="o">=</span> <span class="n">job</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">resources</span>
+        <span class="n">slots</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">res</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">processes</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">&#39;computed_process_count&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">1</span>
+            <span class="c1"># SGE slots are cores, so each process needs cpu_cores_per_process slots</span>
+            <span class="n">cores_per_process</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">&#39;cpu_cores_per_process&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">1</span>
+            <span class="n">slots</span> <span class="o">=</span> <span class="n">processes</span> <span class="o">*</span> <span class="n">cores_per_process</span>
+            <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">&#39;exclusive_node_use&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+                <span class="n">sge</span><span class="p">[</span><span class="s1">&#39;exclusive&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">memory_kb</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">&#39;memory_kb&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">memory_kb</span><span class="p">:</span>
+                <span class="c1"># SGE memory requests are per slot</span>
+                <span class="n">sge</span><span class="p">[</span><span class="s1">&#39;memory_per_slot_kb&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">memory_kb</span> <span class="o">//</span> <span class="n">slots</span><span class="p">)</span>
+            <span class="n">gpus_per_process</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">&#39;gpu_cores_per_process&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">gpus_per_process</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_add_gpu_request</span><span class="p">(</span><span class="n">job</span><span class="p">,</span> <span class="n">sge</span><span class="p">,</span> <span class="n">processes</span> <span class="o">*</span> <span class="n">gpus_per_process</span><span class="p">,</span> <span class="n">slots</span><span class="p">)</span>
+            <span class="n">node_count</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">&#39;computed_node_count&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">node_count</span> <span class="ow">and</span> <span class="n">node_count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Job </span><span class="si">%s</span><span class="s1">: </span><span class="si">%s</span><span class="s1"> nodes requested, but SGE cannot enforce a node &#39;</span>
+                               <span class="s1">&#39;count; node placement is determined by the allocation rule &#39;</span>
+                               <span class="s1">&#39;of the parallel environment&#39;</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">node_count</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">pe</span><span class="p">:</span>
+            <span class="n">sge</span><span class="p">[</span><span class="s1">&#39;pe&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pe</span>
+            <span class="n">sge</span><span class="p">[</span><span class="s1">&#39;slots&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">slots</span>
+        <span class="k">elif</span> <span class="n">slots</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Job </span><span class="si">%s</span><span class="s1">: </span><span class="si">%s</span><span class="s1"> processes requested, but no SGE parallel environment &#39;</span>
+                           <span class="s1">&#39;is configured; set SGEExecutorConfig.parallel_environment or the &#39;</span>
+                           <span class="s1">&#39;</span><span class="si">%s</span><span class="s1"> environment variable&#39;</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">slots</span><span class="p">,</span> <span class="n">_PE_ENV_VAR</span><span class="p">)</span>
+
+        <span class="c1"># not named &#39;sge&#39;, which would clash with the sge.* custom attributes in the template</span>
+        <span class="n">ctx</span><span class="p">[</span><span class="s1">&#39;sge_res&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sge</span>
+        <span class="k">return</span> <span class="n">ctx</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_add_gpu_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">,</span> <span class="n">sge</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="n">total_gpus</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+                         <span class="n">slots</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">gpu_resource</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="s1">&#39;gpu_resource&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">gpu_resource</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Job </span><span class="si">%s</span><span class="s1">: </span><span class="si">%s</span><span class="s1"> GPUs requested, but no SGE GPU resource is configured; &#39;</span>
+                           <span class="s1">&#39;set SGEExecutorConfig.gpu_resource (e.g., to &quot;gpu&quot;)&#39;</span><span class="p">,</span>
+                           <span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">total_gpus</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="s1">&#39;gpu_per_slot&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="c1"># consumables are multiplied by the slot count, so request a per-slot share</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="o">-</span><span class="n">total_gpus</span> <span class="o">//</span> <span class="n">slots</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">count</span> <span class="o">*</span> <span class="n">slots</span> <span class="o">!=</span> <span class="n">total_gpus</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Job </span><span class="si">%s</span><span class="s1">: </span><span class="si">%s</span><span class="s1"> GPUs cannot be divided evenly over </span><span class="si">%s</span><span class="s1"> slots; &#39;</span>
+                               <span class="s1">&#39;requesting </span><span class="si">%s</span><span class="s1"> per slot (</span><span class="si">%s</span><span class="s1"> total)&#39;</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">total_gpus</span><span class="p">,</span> <span class="n">slots</span><span class="p">,</span>
+                               <span class="n">count</span><span class="p">,</span> <span class="n">count</span> <span class="o">*</span> <span class="n">slots</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">count</span> <span class="o">=</span> <span class="n">total_gpus</span>
+        <span class="n">sge</span><span class="p">[</span><span class="s1">&#39;gpu_resource&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gpu_resource</span>
+        <span class="n">sge</span><span class="p">[</span><span class="s1">&#39;gpu_count&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span>
+
+<div class="viewcode-block" id="SGEJobExecutor.get_submit_command">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_submit_command">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_submit_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">,</span> <span class="n">submit_file_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.get_submit_command`.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_QSUB_COMMAND</span><span class="p">,</span> <span class="s1">&#39;-terse&#39;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">submit_file_path</span><span class="o">.</span><span class="n">absolute</span><span class="p">())]</span></div>
+
+
+<div class="viewcode-block" id="SGEJobExecutor.job_id_from_submit_output">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.job_id_from_submit_output">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">job_id_from_submit_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.job_id_from_submit_output`.&quot;&quot;&quot;</span>
+        <span class="c1"># with -terse, qsub prints only the job id (or &lt;id&gt;.&lt;range&gt; for array jobs)</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+    <span class="c1"># Cancel methods</span>
+
+<div class="viewcode-block" id="SGEJobExecutor.get_cancel_command">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_cancel_command">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_cancel_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">native_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.get_cancel_command`.&quot;&quot;&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_canceled_lock</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_canceled</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">native_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_QDEL_COMMAND</span><span class="p">,</span> <span class="n">native_id</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="SGEJobExecutor.process_cancel_command_output">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.process_cancel_command_output">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">process_cancel_command_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exit_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.process_cancel_command_output`.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">_QDEL_FAILURE_REGEX</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">out</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">InvalidJobStateError</span><span class="p">()</span>
+        <span class="k">raise</span> <span class="n">SubmitException</span><span class="p">(</span><span class="s1">&#39;Failed to cancel job: </span><span class="si">%s</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">out</span><span class="p">)</span></div>
+
+
+    <span class="c1"># Status methods</span>
+
+<div class="viewcode-block" id="SGEJobExecutor.get_status_command">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_status_command">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_status_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">native_ids</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.get_status_command`.&quot;&quot;&quot;</span>
+        <span class="c1"># SGE&#39;s qstat only lists pending/running jobs; finished jobs are absent and are</span>
+        <span class="c1"># reported as completed, with the exit code file deciding between COMPLETED and FAILED</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_QSTAT_COMMAND</span><span class="p">,</span> <span class="s1">&#39;-xml&#39;</span><span class="p">,</span> <span class="s1">&#39;-u&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_user</span><span class="p">()]</span></div>
+
+
+<div class="viewcode-block" id="SGEJobExecutor.parse_status_output">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.parse_status_output">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_status_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exit_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JobStatus</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.parse_status_output`.&quot;&quot;&quot;</span>
+        <span class="n">check_status_exit_code</span><span class="p">(</span><span class="n">_QSTAT_COMMAND</span><span class="p">,</span> <span class="n">exit_code</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+        <span class="n">r</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JobStatus</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">job_el</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">(</span><span class="s1">&#39;job_list&#39;</span><span class="p">):</span>
+            <span class="n">native_id</span> <span class="o">=</span> <span class="p">(</span><span class="n">job_el</span><span class="o">.</span><span class="n">findtext</span><span class="p">(</span><span class="s1">&#39;JB_job_number&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="n">native_state</span> <span class="o">=</span> <span class="p">(</span><span class="n">job_el</span><span class="o">.</span><span class="n">findtext</span><span class="p">(</span><span class="s1">&#39;state&#39;</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">native_id</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_state</span><span class="p">(</span><span class="n">native_state</span><span class="p">)</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="n">JobState</span><span class="o">.</span><span class="n">FAILED</span><span class="p">:</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="s1">&#39;Job is in error state (</span><span class="si">%s</span><span class="s1">); see &quot;qstat -j </span><span class="si">%s</span><span class="s1">&quot; for details&#39;</span> <span class="o">%</span> \
+                      <span class="p">(</span><span class="n">native_state</span><span class="p">,</span> <span class="n">native_id</span><span class="p">)</span>
+            <span class="n">r</span><span class="p">[</span><span class="n">native_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">JobStatus</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">msg</span><span class="p">)</span>
+
+        <span class="c1"># canceled jobs vanish from qstat; report them as CANCELED instead of COMPLETED</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">_canceled_lock</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">native_id</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_canceled</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">native_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">r</span><span class="p">:</span>
+                    <span class="n">r</span><span class="p">[</span><span class="n">native_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">JobStatus</span><span class="p">(</span><span class="n">JobState</span><span class="o">.</span><span class="n">CANCELED</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_canceled</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">native_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">r</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JobState</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s1">&#39;E&#39;</span> <span class="ow">in</span> <span class="n">state</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">JobState</span><span class="o">.</span><span class="n">FAILED</span>
+        <span class="k">if</span> <span class="s1">&#39;d&#39;</span> <span class="ow">in</span> <span class="n">state</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">JobState</span><span class="o">.</span><span class="n">CANCELED</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">state</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s1">&#39;rt&#39;</span><span class="p">):</span>
+            <span class="c1"># running or transferring (also covers restarted &quot;Rr&quot; and suspended &quot;s&quot;/&quot;S&quot;/&quot;T&quot;</span>
+            <span class="c1"># running jobs, such as &quot;Sr&quot;)</span>
+            <span class="k">return</span> <span class="n">JobState</span><span class="o">.</span><span class="n">ACTIVE</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">state</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s1">&#39;qwh&#39;</span><span class="p">):</span>
+            <span class="c1"># pending, held, or rescheduled-and-pending (&quot;Rq&quot;)</span>
+            <span class="k">return</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">state</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s1">&#39;RsST&#39;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">JobState</span><span class="o">.</span><span class="n">ACTIVE</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">&#39;Unknown SGE job state &quot;</span><span class="si">%s</span><span class="s1">&quot;; assuming QUEUED&#39;</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span>
+
+<div class="viewcode-block" id="SGEJobExecutor.get_list_command">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_list_command">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_list_command</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.get_list_command`.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_QSTAT_COMMAND</span><span class="p">,</span> <span class="s1">&#39;-u&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_user</span><span class="p">()]</span></div>
+
+
+<div class="viewcode-block" id="SGEJobExecutor.parse_list_output">
+<a class="viewcode-back" href="../../../../.generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.parse_list_output">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_list_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;See :meth:`~.BatchSchedulerExecutor.parse_list_output`.&quot;&quot;&quot;</span>
+        <span class="c1"># skip the header and the separator line</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_clean_submit_script</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_clean_submit_script</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_delete_aux_file</span><span class="p">(</span><span class="n">job</span><span class="p">,</span> <span class="s1">&#39;.nodefile&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<div class="sphinx-toc sphinxglobaltoc">
+<h3><a href="../../../../index.html">Table of Contents</a></h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../development/index.html">Developer Docs</a></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script type="application/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+    
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="relbar-bottom">
+        
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> &nbsp; &nbsp;</li>
+    <li><a href="../../../../index.html">PSI/J</a>            <div id="version-selector">
+                <v-select :items="getSortedVersionLabels()" @change="setVersion" v-model="version"></v-select>
+            </div> &#187;</li>
+
+          <li class="nav-item nav-item-1"><a href="../../../index.html" >Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">psij.executors.batch.sge</a></li> 
+      </ul>
+    </div>
+    </div>
+
+        
+    <div class="footer" role="contentinfo">
+    &#169; Copyright The ExaWorks Team.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+    <!-- cloud_sptheme 1.4 -->
+        
+                <v-footer>
+            <v-card flat tile class="lighten-1 text-center"
+                style="margin: auto; padding: 2em 0; background-color: #f5f5f5 !important;">
+                <v-card-text>
+                    &copy;2021-<script type="application/javascript">document.write(new Date().getFullYear());</script> - <a href="https://exaworks.org">The ExaWorks Project</a>
+                </v-card-text>
+
+                <v-row justify="center">
+                    <v-col justify="center">
+                        <img height="36pt" src="https://exaworks.org/images/llnl.png">
+                    </v-col>
+                    <v-col justify="center">
+                        <img height="36pt" src="https://exaworks.org/images/anl-200.png">
+                    </v-col>
+                    <v-col justify="center">
+                        <img height="36pt" src="https://exaworks.org/images/bnl.png">
+                    </v-col>
+                    <v-col justify="center">
+                        <img height="30pt" src="https://exaworks.org/images/ornl.png"
+                            style="vertical-align: bottom; margin-top: 0.3em">
+                    </v-col>
+                </v-row>
+                <v-row justify="center">
+                    <v-col class="text-end">
+                        <img height="20pt"
+                            src="https://science.osti.gov/-/media/_/images/about/resources/logos/png/high-res/RGB_Color-Seal_Green-Mark_SC_Horizontal.png"
+                            style="vertical-align: middle">
+                    </v-col>
+                    <v-col class="text-start">
+                        <span class="psij-font">PSI/J</span> is funded by the U.S. Department of Energy
+                    </v-col>
+                    <v-col class="text-end">
+                        <img height="40pt" src="https://www.ecpannualmeeting.com/images/ecp-horizontal.png">
+                    </v-col>
+                    <v-col class="text-start">
+                        <span class="psij-font">PSI/J</span> is part of the Exascale Computing Project
+                    </v-col>
+                </v-row>
+            </v-card>
+        </v-footer>
+    </v-app>
+    
+    
+    
+    
+    <script>
+        /* need this to avoid vue thinking some code block that
+           happens to match some of its syntax is a template that
+           needs to be processed */
+        $("div.highlight > pre").each(function() {
+            $(this).attr("v-pre", "");
+        });
+        v = new Vue({
+            el: '#psij-app',
+            vuetify: new Vuetify(),
+            data: {
+                maintabs: 2,
+                version: getCurrentVersion()
+            },
+            methods: {
+                getSortedVersionLabels: getSortedVersionLabels,
+                setVersion: setVersion,
+                getMainDocsPage: getMainDocsPage,
+                isDocsPage: isDocsPage
+            }
+        });
+
+        hljs.highlightAll();
+    </script>
+    
+
+
+  </body>
+</html>

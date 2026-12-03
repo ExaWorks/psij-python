@@ -1,0 +1,919 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API Reference &#8212; PSI/J</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/cloud.css?v=f9ae72be" />
+    <link rel="stylesheet" type="text/css" href="_static/extras.css?v=11aa828b" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noticia+Text:400,i,b,bi|Open+Sans:400,i,b,bi|Roboto+Mono:400,i,b,bi&amp;display=swap" type="text/css" />
+        <link rel="stylesheet" href="/psij-python/theme-4.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Open+Sans&family=Saira:wght@300;400&family=Nunito+Sans:wght@300;400" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue-router/2.0.3/vue-router.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/highlight.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/psij-python/style.css?id=2">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/base16/tender.min.css">
+    <script src="https://kit.fontawesome.com/0f2ef02e2b.js" crossorigin="anonymous"></script>
+    <script src="/psij-python/versions.js"></script>
+    <script src="/psij-python/versioning.js"></script>
+    
+    
+    
+    <script src="_static/documentation_options.js?v=0e439607"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/extras.js?v=8e15c02d"></script>
+
+    
+    
+     
+        <script src="_static/jquery.cookie.js"></script>
+    
+
+    
+     
+        <script src="_static/cloud.base.js"></script>
+    
+
+    
+     
+        <script src="_static/cloud.js"></script>
+    
+
+
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="The PSI/J API" href=".generated/tree.html" />
+    <link rel="prev" title="User Guide" href="user_guide.html" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head><body>
+    <v-app id="psij-app" class="psij-docs">
+                <v-app-bar elevation="4" height="48pt" fixed elevate-on-scroll width="100%">
+            <v-tabs v-model="maintabs">
+                <v-tab key="index"><a href="/psij-python/index.html"><div class="psij-font logo">PSI/J</div></a></v-tab>
+                <v-tab key="install"><a href="/psij-python/install.html">Install</a></v-tab>
+                <v-tab key="docs"><a href="/psij-python/docs">Documentation</a></v-tab>
+                <v-tab key="resources"><a href="/psij-python/resources.html">Resources</a></v-tab>
+                <v-tab key="about"><a href="/psij-python/about.html">About</a></v-tab>
+            </v-tabs>
+   
+            <div class="slack-link navbar-link">
+                <a href="https://join.slack.com/t/exaworks/shared_invite/zt-gttapi1i-GSaiHd8Q0h7uKyZnIqAUwQ"
+                    target="_blank"><i class="fab fa-slack"></i></a>&nbsp;&nbsp;
+            </div>
+            <div class="gh-link navbar-link">
+                <a href="https://github.com/exaworks" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </v-app-bar>
+
+        <div id="top-spacer"></div>
+        
+
+    <div class="relbar-top">
+        
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href=".generated/tree.html" title="The PSI/J API"
+             accesskey="N">next</a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="user_guide.html" title="User Guide"
+             accesskey="P">previous</a> &nbsp; &nbsp;</li>
+    <li><a href="index.html">PSI/J</a>            <div id="version-selector">
+                <v-select :items="getSortedVersionLabels()" @change="setVersion" v-model="version"></v-select>
+            </div> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="">API Reference</a></li> 
+      </ul>
+    </div>
+    </div>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="api-reference">
+<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href=".generated/tree.html">The PSI/J API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href=".generated/tree.html#psi-j-core">PSI/J Core</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#job">Job</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.Job"><code class="docutils literal notranslate"><span class="pre">Job</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.id"><code class="docutils literal notranslate"><span class="pre">Job.id</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.native_id"><code class="docutils literal notranslate"><span class="pre">Job.native_id</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.spec"><code class="docutils literal notranslate"><span class="pre">Job.spec</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.status"><code class="docutils literal notranslate"><span class="pre">Job.status</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.cancel"><code class="docutils literal notranslate"><span class="pre">Job.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.set_job_status_callback"><code class="docutils literal notranslate"><span class="pre">Job.set_job_status_callback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Job.wait"><code class="docutils literal notranslate"><span class="pre">Job.wait()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jobspec">JobSpec</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.JobSpec"><code class="docutils literal notranslate"><span class="pre">JobSpec</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.cleanup"><code class="docutils literal notranslate"><span class="pre">JobSpec.cleanup</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.directory"><code class="docutils literal notranslate"><span class="pre">JobSpec.directory</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.environment"><code class="docutils literal notranslate"><span class="pre">JobSpec.environment</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.name"><code class="docutils literal notranslate"><span class="pre">JobSpec.name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.post_launch"><code class="docutils literal notranslate"><span class="pre">JobSpec.post_launch</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.pre_launch"><code class="docutils literal notranslate"><span class="pre">JobSpec.pre_launch</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.stderr_path"><code class="docutils literal notranslate"><span class="pre">JobSpec.stderr_path</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.stdin_path"><code class="docutils literal notranslate"><span class="pre">JobSpec.stdin_path</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobSpec.stdout_path"><code class="docutils literal notranslate"><span class="pre">JobSpec.stdout_path</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jobattributes">JobAttributes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.JobAttributes"><code class="docutils literal notranslate"><span class="pre">JobAttributes</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobAttributes.custom_attributes"><code class="docutils literal notranslate"><span class="pre">JobAttributes.custom_attributes</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobAttributes.project_name"><code class="docutils literal notranslate"><span class="pre">JobAttributes.project_name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobAttributes.parse_walltime"><code class="docutils literal notranslate"><span class="pre">JobAttributes.parse_walltime()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobAttributes.get_custom_attribute"><code class="docutils literal notranslate"><span class="pre">JobAttributes.get_custom_attribute()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobAttributes.set_custom_attribute"><code class="docutils literal notranslate"><span class="pre">JobAttributes.set_custom_attribute()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#resourcespec">ResourceSpec</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpec"><code class="docutils literal notranslate"><span class="pre">ResourceSpec</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpec.version"><code class="docutils literal notranslate"><span class="pre">ResourceSpec.version</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpec.get_instance"><code class="docutils literal notranslate"><span class="pre">ResourceSpec.get_instance()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#resourcespecv1">ResourceSpecV1</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpecV1"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1</span></code></a><ul>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpecV1.computed_node_count"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.computed_node_count</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpecV1.computed_process_count"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.computed_process_count</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpecV1.computed_processes_per_node"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.computed_processes_per_node</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpecV1.memory_kb"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.memory_kb</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.ResourceSpecV1.version"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.version</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jobstatus">JobStatus</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.JobStatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobStatus.final"><code class="docutils literal notranslate"><span class="pre">JobStatus.final</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jobstate">JobState</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.JobState"><code class="docutils literal notranslate"><span class="pre">JobState</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.ACTIVE"><code class="docutils literal notranslate"><span class="pre">JobState.ACTIVE</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.CANCELED"><code class="docutils literal notranslate"><span class="pre">JobState.CANCELED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.CLEANUP"><code class="docutils literal notranslate"><span class="pre">JobState.CLEANUP</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.COMPLETED"><code class="docutils literal notranslate"><span class="pre">JobState.COMPLETED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.FAILED"><code class="docutils literal notranslate"><span class="pre">JobState.FAILED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.NEW"><code class="docutils literal notranslate"><span class="pre">JobState.NEW</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.QUEUED"><code class="docutils literal notranslate"><span class="pre">JobState.QUEUED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.STAGE_IN"><code class="docutils literal notranslate"><span class="pre">JobState.STAGE_IN</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.STAGE_OUT"><code class="docutils literal notranslate"><span class="pre">JobState.STAGE_OUT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.final"><code class="docutils literal notranslate"><span class="pre">JobState.final</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.from_name"><code class="docutils literal notranslate"><span class="pre">JobState.from_name()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobState.is_greater_than"><code class="docutils literal notranslate"><span class="pre">JobState.is_greater_than()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#serialization">Serialization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij-serialize-export">psij.serialize.Export</a></li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij-serialize-import">psij.serialize.Import</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#miscellaneous">Miscellaneous</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#module-psij.utils">utils module</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.utils.SingletonThread"><code class="docutils literal notranslate"><span class="pre">SingletonThread</span></code></a><ul>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.utils.SingletonThread.get_instance"><code class="docutils literal notranslate"><span class="pre">SingletonThread.get_instance()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#module-psij.version">version module</a></li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#descriptor">Descriptor</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.descriptor.Descriptor"><code class="docutils literal notranslate"><span class="pre">Descriptor</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#exceptions">Exceptions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#module-psij.exceptions">exceptions module</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.exceptions.InvalidJobException"><code class="docutils literal notranslate"><span class="pre">InvalidJobException</span></code></a><ul>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.exceptions.InvalidJobException.exception"><code class="docutils literal notranslate"><span class="pre">InvalidJobException.exception</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.exceptions.InvalidJobException.message"><code class="docutils literal notranslate"><span class="pre">InvalidJobException.message</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.exceptions.SubmitException"><code class="docutils literal notranslate"><span class="pre">SubmitException</span></code></a><ul>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.exceptions.SubmitException.exception"><code class="docutils literal notranslate"><span class="pre">SubmitException.exception</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.exceptions.SubmitException.message"><code class="docutils literal notranslate"><span class="pre">SubmitException.message</span></code></a></li>
+<li class="toctree-l6"><a class="reference internal" href=".generated/tree.html#psij.exceptions.SubmitException.transient"><code class="docutils literal notranslate"><span class="pre">SubmitException.transient</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href=".generated/tree.html#executors">Executors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#cobalt">Cobalt</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltJobExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">CobaltJobExecutor.process_cancel_command_output()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#cobaltexecutorconfig">CobaltExecutorConfig</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.cobalt.CobaltExecutorConfig"><code class="docutils literal notranslate"><span class="pre">CobaltExecutorConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#flux">Flux</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.flux.FluxJobExecutor"><code class="docutils literal notranslate"><span class="pre">FluxJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.flux.FluxJobExecutor.attach"><code class="docutils literal notranslate"><span class="pre">FluxJobExecutor.attach()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.flux.FluxJobExecutor.cancel"><code class="docutils literal notranslate"><span class="pre">FluxJobExecutor.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.flux.FluxJobExecutor.list"><code class="docutils literal notranslate"><span class="pre">FluxJobExecutor.list()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.flux.FluxJobExecutor.submit"><code class="docutils literal notranslate"><span class="pre">FluxJobExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#local">Local</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.local.LocalJobExecutor"><code class="docutils literal notranslate"><span class="pre">LocalJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.local.LocalJobExecutor.attach"><code class="docutils literal notranslate"><span class="pre">LocalJobExecutor.attach()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.local.LocalJobExecutor.cancel"><code class="docutils literal notranslate"><span class="pre">LocalJobExecutor.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.local.LocalJobExecutor.list"><code class="docutils literal notranslate"><span class="pre">LocalJobExecutor.list()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.local.LocalJobExecutor.submit"><code class="docutils literal notranslate"><span class="pre">LocalJobExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#lsf">LSF</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfJobExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">LsfJobExecutor.process_cancel_command_output()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#lsfexecutorconfig">LsfExecutorConfig</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.lsf.LsfExecutorConfig"><code class="docutils literal notranslate"><span class="pre">LsfExecutorConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#nqsv">nqsv</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.parse_list_output"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.parse_list_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.process_cancel_command_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVJobExecutor.submit"><code class="docutils literal notranslate"><span class="pre">NQSVJobExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#nqsvexecutorconfig">NQSVExecutorConfig</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.nqsv.NQSVExecutorConfig"><code class="docutils literal notranslate"><span class="pre">NQSVExecutorConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#pbs-pro">PBS Pro</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.pbs.PBSJobExecutor"><code class="docutils literal notranslate"><span class="pre">PBSJobExecutor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#pbs-classic">PBS Classic</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.pbs_classic.PBSClassicJobExecutor"><code class="docutils literal notranslate"><span class="pre">PBSClassicJobExecutor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#radical-pilot">Radical Pilot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.rp.RPJobExecutor"><code class="docutils literal notranslate"><span class="pre">RPJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.rp.RPJobExecutor.attach"><code class="docutils literal notranslate"><span class="pre">RPJobExecutor.attach()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.rp.RPJobExecutor.cancel"><code class="docutils literal notranslate"><span class="pre">RPJobExecutor.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.rp.RPJobExecutor.list"><code class="docutils literal notranslate"><span class="pre">RPJobExecutor.list()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.rp.RPJobExecutor.submit"><code class="docutils literal notranslate"><span class="pre">RPJobExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#son-of-grid-engine">Son of Grid Engine</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.parse_list_output"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.parse_list_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEJobExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">SGEJobExecutor.process_cancel_command_output()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#sgeexecutorconfig">SGEExecutorConfig</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.sge.SGEExecutorConfig"><code class="docutils literal notranslate"><span class="pre">SGEExecutorConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#slurm">Slurm</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmJobExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">SlurmJobExecutor.process_cancel_command_output()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#slurmexecutorconfig">SlurmExecutorConfig</a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.slurm.SlurmExecutorConfig"><code class="docutils literal notranslate"><span class="pre">SlurmExecutorConfig</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href=".generated/tree.html#executor-infrastructure">Executor Infrastructure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jobexecutor">JobExecutor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor"><code class="docutils literal notranslate"><span class="pre">JobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.name"><code class="docutils literal notranslate"><span class="pre">JobExecutor.name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.version"><code class="docutils literal notranslate"><span class="pre">JobExecutor.version</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.get_executor_names"><code class="docutils literal notranslate"><span class="pre">JobExecutor.get_executor_names()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.get_instance"><code class="docutils literal notranslate"><span class="pre">JobExecutor.get_instance()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.register_executor"><code class="docutils literal notranslate"><span class="pre">JobExecutor.register_executor()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.attach"><code class="docutils literal notranslate"><span class="pre">JobExecutor.attach()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.cancel"><code class="docutils literal notranslate"><span class="pre">JobExecutor.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.list"><code class="docutils literal notranslate"><span class="pre">JobExecutor.list()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.set_job_status_callback"><code class="docutils literal notranslate"><span class="pre">JobExecutor.set_job_status_callback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutor.submit"><code class="docutils literal notranslate"><span class="pre">JobExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jobexecutorconfig">JobExecutorConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.JobExecutorConfig"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutorConfig.DEFAULT"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.DEFAULT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutorConfig.DEFAULT_WORK_DIRECTORY"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.DEFAULT_WORK_DIRECTORY</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutorConfig.launcher_log_file"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.launcher_log_file</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.JobExecutorConfig.work_directory"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.work_directory</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#module-psij.executors.batch.batch_scheduler_executor">batch_scheduler_executor module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.attach"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.attach()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.cancel"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.list"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.list()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_list_output"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.parse_list_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.process_cancel_command_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutor.submit"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.BatchSchedulerExecutorConfig"><code class="docutils literal notranslate"><span class="pre">BatchSchedulerExecutorConfig</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.InvalidJobStateError"><code class="docutils literal notranslate"><span class="pre">InvalidJobStateError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.batch_scheduler_executor.check_status_exit_code"><code class="docutils literal notranslate"><span class="pre">check_status_exit_code()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#submitscriptgenerator">SubmitScriptGenerator</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.script_generator.SubmitScriptGenerator"><code class="docutils literal notranslate"><span class="pre">SubmitScriptGenerator</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.script_generator.SubmitScriptGenerator.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">SubmitScriptGenerator.generate_submit_script()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#templatedscriptgenerator">TemplatedScriptGenerator</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.script_generator.TemplatedScriptGenerator"><code class="docutils literal notranslate"><span class="pre">TemplatedScriptGenerator</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.script_generator.TemplatedScriptGenerator.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">TemplatedScriptGenerator.generate_submit_script()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#module-psij.executors.batch.template_function_library">template_function_library module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.template_function_library.ALL"><code class="docutils literal notranslate"><span class="pre">ALL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.executors.batch.template_function_library.walltime_to_minutes"><code class="docutils literal notranslate"><span class="pre">walltime_to_minutes()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href=".generated/tree.html#launchers">Launchers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#aprun">aprun</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.aprun.AprunLauncher"><code class="docutils literal notranslate"><span class="pre">AprunLauncher</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#jrun">jrun</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.jsrun.JsrunLauncher"><code class="docutils literal notranslate"><span class="pre">JsrunLauncher</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#mpirun">mpirun</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.mpirun.MPILauncher"><code class="docutils literal notranslate"><span class="pre">MPILauncher</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#multiple">multiple</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.multiple.MultipleLauncher"><code class="docutils literal notranslate"><span class="pre">MultipleLauncher</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.launchers.multiple.MultipleLauncher.get_additional_args"><code class="docutils literal notranslate"><span class="pre">MultipleLauncher.get_additional_args()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#single">single</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.single.SingleLauncher"><code class="docutils literal notranslate"><span class="pre">SingleLauncher</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#srun">srun</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.srun.SrunLauncher"><code class="docutils literal notranslate"><span class="pre">SrunLauncher</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href=".generated/tree.html#launcher-infrastructure">Launcher Infrastructure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#launcher">Launcher</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.Launcher"><code class="docutils literal notranslate"><span class="pre">Launcher</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Launcher.get_instance"><code class="docutils literal notranslate"><span class="pre">Launcher.get_instance()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Launcher.get_launcher_names"><code class="docutils literal notranslate"><span class="pre">Launcher.get_launcher_names()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Launcher.register_launcher"><code class="docutils literal notranslate"><span class="pre">Launcher.register_launcher()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.Launcher.get_launch_command"><code class="docutils literal notranslate"><span class="pre">Launcher.get_launch_command()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/tree.html#scriptbasedlauncher">ScriptBasedLauncher</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/tree.html#psij.launchers.script_based_launcher.ScriptBasedLauncher"><code class="docutils literal notranslate"><span class="pre">ScriptBasedLauncher</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_additional_args"><code class="docutils literal notranslate"><span class="pre">ScriptBasedLauncher.get_additional_args()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/tree.html#psij.launchers.script_based_launcher.ScriptBasedLauncher.get_launch_command"><code class="docutils literal notranslate"><span class="pre">ScriptBasedLauncher.get_launch_command()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href=".generated/index.html">Index</a><ul>
+<li class="toctree-l2"><a class="reference internal" href=".generated/index.html#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#aprunlauncher">AprunLauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#batchschedulerexecutor">BatchSchedulerExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#batchschedulerexecutorconfig">BatchSchedulerExecutorConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#cobaltexecutorconfig">CobaltExecutorConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#cobaltjobexecutor">CobaltJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#descriptor">Descriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#functionjobstatuscallback">FunctionJobStatusCallback</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job.FunctionJobStatusCallback"><code class="docutils literal notranslate"><span class="pre">FunctionJobStatusCallback</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.FunctionJobStatusCallback.job_status_changed"><code class="docutils literal notranslate"><span class="pre">FunctionJobStatusCallback.job_status_changed()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#genericpbsjobexecutor">GenericPBSJobExecutor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.generate_submit_script"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.generate_submit_script()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.get_cancel_command"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.get_cancel_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.get_list_command"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.get_list_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.get_status_command"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.get_status_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.get_submit_command"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.get_submit_command()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.job_id_from_submit_output"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.job_id_from_submit_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.parse_list_output"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.parse_list_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.parse_status_output"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.parse_status_output()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.GenericPBSJobExecutor.process_cancel_command_output"><code class="docutils literal notranslate"><span class="pre">GenericPBSJobExecutor.process_cancel_command_output()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#invalidjobexception">InvalidJobException</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#invalidjobstateerror">InvalidJobStateError</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#job">Job</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job.Job"><code class="docutils literal notranslate"><span class="pre">Job</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.id"><code class="docutils literal notranslate"><span class="pre">Job.id</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.native_id"><code class="docutils literal notranslate"><span class="pre">Job.native_id</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.spec"><code class="docutils literal notranslate"><span class="pre">Job.spec</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.status"><code class="docutils literal notranslate"><span class="pre">Job.status</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.cancel"><code class="docutils literal notranslate"><span class="pre">Job.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.set_job_status_callback"><code class="docutils literal notranslate"><span class="pre">Job.set_job_status_callback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.Job.wait"><code class="docutils literal notranslate"><span class="pre">Job.wait()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobattributes">JobAttributes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_attributes.JobAttributes"><code class="docutils literal notranslate"><span class="pre">JobAttributes</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_attributes.JobAttributes.custom_attributes"><code class="docutils literal notranslate"><span class="pre">JobAttributes.custom_attributes</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_attributes.JobAttributes.project_name"><code class="docutils literal notranslate"><span class="pre">JobAttributes.project_name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_attributes.JobAttributes.parse_walltime"><code class="docutils literal notranslate"><span class="pre">JobAttributes.parse_walltime()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_attributes.JobAttributes.get_custom_attribute"><code class="docutils literal notranslate"><span class="pre">JobAttributes.get_custom_attribute()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_attributes.JobAttributes.set_custom_attribute"><code class="docutils literal notranslate"><span class="pre">JobAttributes.set_custom_attribute()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobexecutor">JobExecutor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor"><code class="docutils literal notranslate"><span class="pre">JobExecutor</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.name"><code class="docutils literal notranslate"><span class="pre">JobExecutor.name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.version"><code class="docutils literal notranslate"><span class="pre">JobExecutor.version</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.get_executor_names"><code class="docutils literal notranslate"><span class="pre">JobExecutor.get_executor_names()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.get_instance"><code class="docutils literal notranslate"><span class="pre">JobExecutor.get_instance()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.register_executor"><code class="docutils literal notranslate"><span class="pre">JobExecutor.register_executor()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.attach"><code class="docutils literal notranslate"><span class="pre">JobExecutor.attach()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.cancel"><code class="docutils literal notranslate"><span class="pre">JobExecutor.cancel()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.list"><code class="docutils literal notranslate"><span class="pre">JobExecutor.list()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.set_job_status_callback"><code class="docutils literal notranslate"><span class="pre">JobExecutor.set_job_status_callback()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor.JobExecutor.submit"><code class="docutils literal notranslate"><span class="pre">JobExecutor.submit()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobexecutorconfig">JobExecutorConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_executor_config.JobExecutorConfig"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor_config.JobExecutorConfig.DEFAULT"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.DEFAULT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor_config.JobExecutorConfig.DEFAULT_WORK_DIRECTORY"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.DEFAULT_WORK_DIRECTORY</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor_config.JobExecutorConfig.launcher_log_file"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.launcher_log_file</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_executor_config.JobExecutorConfig.work_directory"><code class="docutils literal notranslate"><span class="pre">JobExecutorConfig.work_directory</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobspec">JobSpec</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec"><code class="docutils literal notranslate"><span class="pre">JobSpec</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.cleanup"><code class="docutils literal notranslate"><span class="pre">JobSpec.cleanup</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.directory"><code class="docutils literal notranslate"><span class="pre">JobSpec.directory</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.environment"><code class="docutils literal notranslate"><span class="pre">JobSpec.environment</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.name"><code class="docutils literal notranslate"><span class="pre">JobSpec.name</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.post_launch"><code class="docutils literal notranslate"><span class="pre">JobSpec.post_launch</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.pre_launch"><code class="docutils literal notranslate"><span class="pre">JobSpec.pre_launch</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.stderr_path"><code class="docutils literal notranslate"><span class="pre">JobSpec.stderr_path</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.stdin_path"><code class="docutils literal notranslate"><span class="pre">JobSpec.stdin_path</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_spec.JobSpec.stdout_path"><code class="docutils literal notranslate"><span class="pre">JobSpec.stdout_path</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobstate">JobState</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState"><code class="docutils literal notranslate"><span class="pre">JobState</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.ACTIVE"><code class="docutils literal notranslate"><span class="pre">JobState.ACTIVE</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.CANCELED"><code class="docutils literal notranslate"><span class="pre">JobState.CANCELED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.CLEANUP"><code class="docutils literal notranslate"><span class="pre">JobState.CLEANUP</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.COMPLETED"><code class="docutils literal notranslate"><span class="pre">JobState.COMPLETED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.FAILED"><code class="docutils literal notranslate"><span class="pre">JobState.FAILED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.NEW"><code class="docutils literal notranslate"><span class="pre">JobState.NEW</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.QUEUED"><code class="docutils literal notranslate"><span class="pre">JobState.QUEUED</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.STAGE_IN"><code class="docutils literal notranslate"><span class="pre">JobState.STAGE_IN</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.STAGE_OUT"><code class="docutils literal notranslate"><span class="pre">JobState.STAGE_OUT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.final"><code class="docutils literal notranslate"><span class="pre">JobState.final</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.from_name"><code class="docutils literal notranslate"><span class="pre">JobState.from_name()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobState.is_greater_than"><code class="docutils literal notranslate"><span class="pre">JobState.is_greater_than()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobstateorder">JobStateOrder</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_state.JobStateOrder"><code class="docutils literal notranslate"><span class="pre">JobStateOrder</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_state.JobStateOrder.prev"><code class="docutils literal notranslate"><span class="pre">JobStateOrder.prev()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobstatus">JobStatus</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_status.JobStatus"><code class="docutils literal notranslate"><span class="pre">JobStatus</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_status.JobStatus.final"><code class="docutils literal notranslate"><span class="pre">JobStatus.final</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jobstatuscallback">JobStatusCallback</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job.JobStatusCallback"><code class="docutils literal notranslate"><span class="pre">JobStatusCallback</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job.JobStatusCallback.job_status_changed"><code class="docutils literal notranslate"><span class="pre">JobStatusCallback.job_status_changed()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#jsrunlauncher">JsrunLauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#launcher">Launcher</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.job_launcher.Launcher"><code class="docutils literal notranslate"><span class="pre">Launcher</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_launcher.Launcher.get_instance"><code class="docutils literal notranslate"><span class="pre">Launcher.get_instance()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_launcher.Launcher.get_launcher_names"><code class="docutils literal notranslate"><span class="pre">Launcher.get_launcher_names()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_launcher.Launcher.register_launcher"><code class="docutils literal notranslate"><span class="pre">Launcher.register_launcher()</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.job_launcher.Launcher.get_launch_command"><code class="docutils literal notranslate"><span class="pre">Launcher.get_launch_command()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#localjobexecutor">LocalJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#lsfexecutorconfig">LsfExecutorConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#lsfjobexecutor">LsfJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#mpilauncher">MPILauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#multiplelauncher">MultipleLauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#nqsvexecutorconfig">NQSVExecutorConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#nqsvjobexecutor">NQSVJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#pbsclassicjobexecutor">PBSClassicJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#pbsexecutorconfig">PBSExecutorConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.executors.batch.pbs_base.PBSExecutorConfig"><code class="docutils literal notranslate"><span class="pre">PBSExecutorConfig</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#pbsjobexecutor">PBSJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#rpjobexecutor">RPJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#resourcespec">ResourceSpec</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpec"><code class="docutils literal notranslate"><span class="pre">ResourceSpec</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpec.version"><code class="docutils literal notranslate"><span class="pre">ResourceSpec.version</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpec.get_instance"><code class="docutils literal notranslate"><span class="pre">ResourceSpec.get_instance()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#resourcespecv1">ResourceSpecV1</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpecV1"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpecV1.computed_node_count"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.computed_node_count</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpecV1.computed_process_count"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.computed_process_count</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpecV1.computed_processes_per_node"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.computed_processes_per_node</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpecV1.memory_kb"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.memory_kb</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.resource_spec.ResourceSpecV1.version"><code class="docutils literal notranslate"><span class="pre">ResourceSpecV1.version</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#sgeexecutorconfig">SGEExecutorConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#sgejobexecutor">SGEJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#scriptbasedlauncher">ScriptBasedLauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#singlelauncher">SingleLauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#singletonthread">SingletonThread</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#slurmexecutorconfig">SlurmExecutorConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#slurmjobexecutor">SlurmJobExecutor</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#srunlauncher">SrunLauncher</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#stagein">StageIn</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.staging.StageIn"><code class="docutils literal notranslate"><span class="pre">StageIn</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#stageout">StageOut</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.staging.StageOut"><code class="docutils literal notranslate"><span class="pre">StageOut</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOut.flags"><code class="docutils literal notranslate"><span class="pre">StageOut.flags</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#stageoutflags">StageOutFlags</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags"><code class="docutils literal notranslate"><span class="pre">StageOutFlags</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags.ALWAYS"><code class="docutils literal notranslate"><span class="pre">StageOutFlags.ALWAYS</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags.IF_PRESENT"><code class="docutils literal notranslate"><span class="pre">StageOutFlags.IF_PRESENT</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags.NONE"><code class="docutils literal notranslate"><span class="pre">StageOutFlags.NONE</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags.ON_CANCEL"><code class="docutils literal notranslate"><span class="pre">StageOutFlags.ON_CANCEL</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags.ON_ERROR"><code class="docutils literal notranslate"><span class="pre">StageOutFlags.ON_ERROR</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StageOutFlags.ON_SUCCESS"><code class="docutils literal notranslate"><span class="pre">StageOutFlags.ON_SUCCESS</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#stagingmode">StagingMode</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.staging.StagingMode"><code class="docutils literal notranslate"><span class="pre">StagingMode</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StagingMode.COPY"><code class="docutils literal notranslate"><span class="pre">StagingMode.COPY</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StagingMode.LINK"><code class="docutils literal notranslate"><span class="pre">StagingMode.LINK</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.StagingMode.MOVE"><code class="docutils literal notranslate"><span class="pre">StagingMode.MOVE</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#submitexception">SubmitException</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#submitscriptgenerator">SubmitScriptGenerator</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#templatedscriptgenerator">TemplatedScriptGenerator</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#uri">URI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href=".generated/index.html#psij.staging.URI"><code class="docutils literal notranslate"><span class="pre">URI</span></code></a><ul>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.fragment"><code class="docutils literal notranslate"><span class="pre">URI.fragment</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.hostname"><code class="docutils literal notranslate"><span class="pre">URI.hostname</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.netloc"><code class="docutils literal notranslate"><span class="pre">URI.netloc</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.params"><code class="docutils literal notranslate"><span class="pre">URI.params</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.password"><code class="docutils literal notranslate"><span class="pre">URI.password</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.path"><code class="docutils literal notranslate"><span class="pre">URI.path</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.port"><code class="docutils literal notranslate"><span class="pre">URI.port</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.query"><code class="docutils literal notranslate"><span class="pre">URI.query</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.scheme"><code class="docutils literal notranslate"><span class="pre">URI.scheme</span></code></a></li>
+<li class="toctree-l5"><a class="reference internal" href=".generated/index.html#psij.staging.URI.username"><code class="docutils literal notranslate"><span class="pre">URI.username</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href=".generated/index.html#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#bash-escape">bash_escape</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#check-status-exit-code">check_status_exit_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href=".generated/index.html#walltime-to-minutes">walltime_to_minutes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<div class="sphinx-toc sphinxglobaltoc">
+<h3><a href="index.html">Table of Contents</a></h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href=".generated/tree.html">The PSI/J API</a></li>
+<li class="toctree-l2"><a class="reference internal" href=".generated/index.html">Index</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development/index.html">Developer Docs</a></li>
+</ul>
+</div>
+  <div class="sphinxprev">
+    <h4>Previous page</h4>
+    <p class="topless"><a href="user_guide.html"
+                          title="Previous page">&larr; User Guide</a></p>
+  </div>
+  <div class="sphinxnext">
+    <h4>Next page</h4>
+    <p class="topless"><a href=".generated/tree.html"
+                          title="Next page">&rarr; The PSI/J API</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/api.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script type="application/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+    
+    
+
+      <div class="clearer"></div>
+    </div>
+    <div class="relbar-bottom">
+        
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href=".generated/tree.html" title="The PSI/J API"
+             >next</a> &nbsp; &nbsp;</li>
+        <li class="right" >
+          <a href="user_guide.html" title="User Guide"
+             >previous</a> &nbsp; &nbsp;</li>
+    <li><a href="index.html">PSI/J</a>            <div id="version-selector">
+                <v-select :items="getSortedVersionLabels()" @change="setVersion" v-model="version"></v-select>
+            </div> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="">API Reference</a></li> 
+      </ul>
+    </div>
+    </div>
+
+        
+    <div class="footer" role="contentinfo">
+    &#169; Copyright The ExaWorks Team.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+    <!-- cloud_sptheme 1.4 -->
+        
+                <v-footer>
+            <v-card flat tile class="lighten-1 text-center"
+                style="margin: auto; padding: 2em 0; background-color: #f5f5f5 !important;">
+                <v-card-text>
+                    &copy;2021-<script type="application/javascript">document.write(new Date().getFullYear());</script> - <a href="https://exaworks.org">The ExaWorks Project</a>
+                </v-card-text>
+
+                <v-row justify="center">
+                    <v-col justify="center">
+                        <img height="36pt" src="https://exaworks.org/images/llnl.png">
+                    </v-col>
+                    <v-col justify="center">
+                        <img height="36pt" src="https://exaworks.org/images/anl-200.png">
+                    </v-col>
+                    <v-col justify="center">
+                        <img height="36pt" src="https://exaworks.org/images/bnl.png">
+                    </v-col>
+                    <v-col justify="center">
+                        <img height="30pt" src="https://exaworks.org/images/ornl.png"
+                            style="vertical-align: bottom; margin-top: 0.3em">
+                    </v-col>
+                </v-row>
+                <v-row justify="center">
+                    <v-col class="text-end">
+                        <img height="20pt"
+                            src="https://science.osti.gov/-/media/_/images/about/resources/logos/png/high-res/RGB_Color-Seal_Green-Mark_SC_Horizontal.png"
+                            style="vertical-align: middle">
+                    </v-col>
+                    <v-col class="text-start">
+                        <span class="psij-font">PSI/J</span> is funded by the U.S. Department of Energy
+                    </v-col>
+                    <v-col class="text-end">
+                        <img height="40pt" src="https://www.ecpannualmeeting.com/images/ecp-horizontal.png">
+                    </v-col>
+                    <v-col class="text-start">
+                        <span class="psij-font">PSI/J</span> is part of the Exascale Computing Project
+                    </v-col>
+                </v-row>
+            </v-card>
+        </v-footer>
+    </v-app>
+    
+    
+    
+    
+    <script>
+        /* need this to avoid vue thinking some code block that
+           happens to match some of its syntax is a template that
+           needs to be processed */
+        $("div.highlight > pre").each(function() {
+            $(this).attr("v-pre", "");
+        });
+        v = new Vue({
+            el: '#psij-app',
+            vuetify: new Vuetify(),
+            data: {
+                maintabs: 2,
+                version: getCurrentVersion()
+            },
+            methods: {
+                getSortedVersionLabels: getSortedVersionLabels,
+                setVersion: setVersion,
+                getMainDocsPage: getMainDocsPage,
+                isDocsPage: isDocsPage
+            }
+        });
+
+        hljs.highlightAll();
+    </script>
+    
+
+
+  </body>
+</html>

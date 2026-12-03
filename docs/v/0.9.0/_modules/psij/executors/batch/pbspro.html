@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>psij.executors.batch.pbspro &mdash; PSI/J 0.0.1 documentation</title>
+      <link rel="stylesheet" href="../../../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../../../_static/extras.css" type="text/css" />
+    <link rel="shortcut icon" href="../../../../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+        <script src="../../../../_static/jquery.js"></script>
+        <script src="../../../../_static/underscore.js"></script>
+        <script src="../../../../_static/doctools.js"></script>
+        <script src="../../../../_static/extras.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            PSI/J
+          </a>
+              <div class="version">
+                0.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api.html">The PSI/J API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../development/index.html">Developer Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">PSI/J</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">psij.executors.batch.pbspro</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for psij.executors.batch.pbspro</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Collection</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">TextIO</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij</span><span class="w"> </span><span class="kn">import</span> <span class="n">Job</span><span class="p">,</span> <span class="n">JobStatus</span><span class="p">,</span> <span class="n">JobState</span><span class="p">,</span> <span class="n">SubmitException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.executors.batch.batch_scheduler_executor</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchSchedulerExecutor</span><span class="p">,</span> \
+    <span class="n">BatchSchedulerExecutorConfig</span><span class="p">,</span> <span class="n">check_status_exit_code</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.executors.batch.script_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemplatedScriptGenerator</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">_QSTAT_COMMAND</span> <span class="o">=</span> <span class="s1">'qstat'</span>
+
+<span class="c1"># This table maps PBS Pro state codes to the corresponding PSI/J</span>
+<span class="c1"># JobState.</span>
+<span class="c1"># See https://www.altair.com/pdfs/pbsworks/PBSReferenceGuide2021.1.pdf</span>
+<span class="c1"># page 361, section 8.1 "Job States"</span>
+<span class="n">_STATE_MAP</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'B'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">ACTIVE</span><span class="p">,</span>     <span class="c1"># Begun - this is only used for job arrays</span>
+    <span class="s1">'E'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">ACTIVE</span><span class="p">,</span>     <span class="c1"># Ending - This state could ambiguously be either the</span>
+                              <span class="c1"># very end of being ACTIVE or the very</span>
+                              <span class="c1"># beginning of being COMPLETED. This mapping</span>
+                              <span class="c1"># treats it as ACTIVE because not all final</span>
+                              <span class="c1"># job information has appeared in JSON yet.</span>
+    <span class="s1">'F'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">,</span>  <span class="c1"># Finished - This happens for failed jobs too, so</span>
+                              <span class="c1"># need to rely on richer JSON status codes</span>
+                              <span class="c1"># and .ec file handling for failure detection</span>
+
+    <span class="s1">'H'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># Held</span>
+    <span class="s1">'M'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># Moved</span>
+    <span class="s1">'Q'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># Queued</span>
+    <span class="s1">'R'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">ACTIVE</span><span class="p">,</span>     <span class="c1"># Running</span>
+    <span class="s1">'S'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># Suspended</span>
+    <span class="s1">'T'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># Transitioning to/from a server</span>
+    <span class="s1">'U'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># User-suspend - job is suspended due to workstation</span>
+                              <span class="c1"># becoming busy</span>
+    <span class="s1">'W'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">QUEUED</span><span class="p">,</span>     <span class="c1"># Waiting for scheduled start time/stagein</span>
+    <span class="s1">'X'</span><span class="p">:</span> <span class="n">JobState</span><span class="o">.</span><span class="n">COMPLETED</span>   <span class="c1"># subjob is eXpired</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="PBSProExecutorConfig"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProExecutorConfig">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">PBSProExecutorConfig</span><span class="p">(</span><span class="n">BatchSchedulerExecutorConfig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A configuration class for the PBS executor.</span>
+
+<span class="sd">    This doesn't have any fields in addition to BatchSchedulerExecutorConfig,</span>
+<span class="sd">    but it is expected that some will appear during further development.</span>
+<span class="sd">    """</span>
+
+    <span class="k">pass</span></div>
+
+
+<div class="viewcode-block" id="PBSProJobExecutor"><a class="viewcode-back" href="../../../../api.html#psij.executors.batch.pbspro.PBSProJobExecutor">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">PBSProJobExecutor</span><span class="p">(</span><span class="n">BatchSchedulerExecutor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A :class:`~psij.JobExecutor` for PBS Pro.</span>
+
+<span class="sd">    `PBS Pro &lt;https://www.altair.com/pbs-professional/&gt;`_ is a resource manager</span>
+<span class="sd">    on certain machines at Argonne National Lab, among others.</span>
+
+<span class="sd">    Uses the ``qsub``, ``qstat``, and ``qdel`` commands, respectively, to submit,</span>
+<span class="sd">    monitor, and cancel jobs.</span>
+
+<span class="sd">    Creates a batch script with #PBS directives when submitting a job.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">PBSProExecutorConfig</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initializes a :class:`~PBSProJobExecutor`."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">PBSProExecutorConfig</span><span class="p">()</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">generator</span> <span class="o">=</span> <span class="n">TemplatedScriptGenerator</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'pbspro'</span>
+                                                  <span class="o">/</span> <span class="s1">'pbspro.mustache'</span><span class="p">)</span>
+
+    <span class="c1"># Submit methods</span>
+
+<div class="viewcode-block" id="PBSProJobExecutor.generate_submit_script"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.generate_submit_script">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">generate_submit_script</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+                               <span class="n">submit_file</span><span class="p">:</span> <span class="n">TextIO</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.generate_submit_script`."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">generator</span><span class="o">.</span><span class="n">generate_submit_script</span><span class="p">(</span><span class="n">job</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">submit_file</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PBSProJobExecutor.get_submit_command"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.get_submit_command">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_submit_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job</span><span class="p">:</span> <span class="n">Job</span><span class="p">,</span> <span class="n">submit_file_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.get_submit_command`."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'qsub'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">submit_file_path</span><span class="o">.</span><span class="n">absolute</span><span class="p">())]</span></div>
+
+<div class="viewcode-block" id="PBSProJobExecutor.job_id_from_submit_output"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.job_id_from_submit_output">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">job_id_from_submit_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.job_id_from_submit_output`."""</span>
+        <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
+
+    <span class="c1"># Cancel methods</span>
+
+<div class="viewcode-block" id="PBSProJobExecutor.get_cancel_command"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.get_cancel_command">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_cancel_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">native_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.get_cancel_command`."""</span>
+        <span class="c1"># the slurm cancel command had a -Q parameter</span>
+        <span class="c1"># which does not report an error if the job is already</span>
+        <span class="c1"># completed.</span>
+        <span class="c1"># TODO: what's the pbs equivalent of that?</span>
+        <span class="c1"># there is -x which also removes job history (so would need to</span>
+        <span class="c1"># check that this doesn't cause implicit COMPLETED states when</span>
+        <span class="c1"># maybe it should be cancelled states?)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="s1">'qdel'</span><span class="p">,</span> <span class="n">native_id</span><span class="p">]</span></div>
+
+<div class="viewcode-block" id="PBSProJobExecutor.process_cancel_command_output"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.process_cancel_command_output">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">process_cancel_command_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exit_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.process_cancel_command_output`."""</span>
+        <span class="k">raise</span> <span class="n">SubmitException</span><span class="p">(</span><span class="s1">'Failed job cancel job: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">out</span><span class="p">)</span></div>
+
+    <span class="c1"># Status methods</span>
+
+<div class="viewcode-block" id="PBSProJobExecutor.get_status_command"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.get_status_command">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">get_status_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">native_ids</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.get_status_command`."""</span>
+        <span class="c1"># -x will include finished jobs</span>
+        <span class="c1"># -f -F json will give json status output that is more mechanically</span>
+        <span class="c1"># parseable that the default human readable output. Most importantly,</span>
+        <span class="c1"># native job IDs will be full length and so match up with the IDs</span>
+        <span class="c1"># returned by qsub. (123.a vs 123.a.domain.foo)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_QSTAT_COMMAND</span><span class="p">,</span> <span class="s1">'-f'</span><span class="p">,</span> <span class="s1">'-F'</span><span class="p">,</span> <span class="s1">'json'</span><span class="p">,</span> <span class="s1">'-x'</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">native_ids</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="PBSProJobExecutor.parse_status_output"><a class="viewcode-back" href="../../../../.generated/psij.executors.batch.html#psij.executors.batch.pbspro.PBSProJobExecutor.parse_status_output">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="nf">parse_status_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exit_code</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JobStatus</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""See :meth:`~.BatchSchedulerExecutor.parse_status_output`."""</span>
+        <span class="n">check_status_exit_code</span><span class="p">(</span><span class="n">_QSTAT_COMMAND</span><span class="p">,</span> <span class="n">exit_code</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="n">report</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+        <span class="n">jobs</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s1">'Jobs'</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">native_id</span> <span class="ow">in</span> <span class="n">jobs</span><span class="p">:</span>
+            <span class="n">job_report</span> <span class="o">=</span> <span class="n">jobs</span><span class="p">[</span><span class="n">native_id</span><span class="p">]</span>
+            <span class="n">native_state</span> <span class="o">=</span> <span class="n">job_report</span><span class="p">[</span><span class="s2">"job_state"</span><span class="p">]</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_state</span><span class="p">(</span><span class="n">native_state</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="n">JobState</span><span class="o">.</span><span class="n">COMPLETED</span><span class="p">:</span>
+                <span class="k">if</span> <span class="s1">'Exit_status'</span> <span class="ow">in</span> <span class="n">job_report</span> <span class="ow">and</span> <span class="n">job_report</span><span class="p">[</span><span class="s1">'Exit_status'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">265</span><span class="p">:</span>
+                    <span class="n">state</span> <span class="o">=</span> <span class="n">JobState</span><span class="o">.</span><span class="n">CANCELED</span>
+                <span class="k">elif</span> <span class="s1">'Exit_status'</span> <span class="ow">in</span> <span class="n">job_report</span> <span class="ow">and</span> <span class="n">job_report</span><span class="p">[</span><span class="s1">'Exit_status'</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">state</span> <span class="o">=</span> <span class="n">JobState</span><span class="o">.</span><span class="n">FAILED</span>
+
+            <span class="n">msg</span> <span class="o">=</span> <span class="n">job_report</span><span class="p">[</span><span class="s2">"comment"</span><span class="p">]</span>
+            <span class="n">r</span><span class="p">[</span><span class="n">native_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">JobStatus</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">msg</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">r</span></div>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JobState</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">_STATE_MAP</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"PBS state </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2"> is not known to PSI/J"</span>
+        <span class="k">return</span> <span class="n">_STATE_MAP</span><span class="p">[</span><span class="n">state</span><span class="p">]</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ExaWorks Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
