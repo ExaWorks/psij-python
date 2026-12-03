@@ -53,7 +53,7 @@ jobs:
           cd /workspace
           echo "Running in ${PWD}"
           sudo apt update
-          sudo apt install -y openssh-server openssh-client netcat-traditional python3-pip
+          sudo apt install -y openssh-server openssh-client netcat-traditional
           mkdir -p "$HOME/.ssh"
           chmod 0755 "$HOME"
           chmod 0700 "$HOME/.ssh"
@@ -62,6 +62,8 @@ jobs:
           chmod 600 "$HOME/.ssh/authorized_keys"
           ls -la /etc/init.d/
           sudo /etc/init.d/ssh start
+          python3 -m venv .venv
+          source .venv/bin/activate
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
           pip install -r requirements-tests.txt
