@@ -11,6 +11,7 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v2
+        run: sudo apt install -y standard-imghdr
       -
         name: Fetch tags
         run: git fetch --all --tags
