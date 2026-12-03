@@ -50,6 +50,8 @@ jobs:
         image: fluxrm/flux-core:noble
         options: -v ${{ github.workspace }}:/workspace -u root
         run: |
+          set -x
+          set -e
           cd /workspace
           echo "Running in ${PWD}"
           sudo apt update
@@ -62,6 +64,7 @@ jobs:
           chmod 600 "$HOME/.ssh/authorized_keys"
           ls -la /etc/init.d/
           sudo /etc/init.d/ssh start
+          which python3
           python3 -m venv .venv
           source .venv/bin/activate
           pip install -r requirements.txt
