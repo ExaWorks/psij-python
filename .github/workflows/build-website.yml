@@ -11,6 +11,8 @@ jobs:
       -
         name: Checkout
         uses: actions/checkout@v2
+      -
+        name: Install packages
         run: sudo apt install -y standard-imghdr
       -
         name: Fetch tags
