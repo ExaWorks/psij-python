@@ -71,8 +71,8 @@ standard-imghdr
             ''')
 
 
-def install_base_packages() -> None:
-    _run(['pip', 'install', '-r', 'requirements.txt'])
+def install_base_packages(dst: Path) -> None:
+    _run(['pip', 'install', '-r', 'requirements.txt'], cwd=dst.parent)
     _run(['pip', 'uninstall', 'psij-python'])
 
 
@@ -101,7 +101,7 @@ def run() -> None:
             print('.', end='')
             pd = dst / '.packages'
             pd.mkdir(parents=True, exist_ok=True)
-            install_base_packages()
+            install_base_packages(pd)
             install_packages(pd)
             print('.', end='')
             out = Path('docs').absolute() / '.web-build' / 'v' / label
