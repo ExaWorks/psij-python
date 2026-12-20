@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>psij.job_spec &mdash; PSI/J 0.0.1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/extras.css" type="text/css" />
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/extras.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            PSI/J
+          </a>
+              <div class="version">
+                0.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">The PSI/J API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development/index.html">Developer Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">PSI/J</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">psij.job_spec</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for psij.job_spec</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.job_attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">JobAttributes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.resource_spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceSpec</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">psij.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">path_object_to_full_path</span> <span class="k">as</span> <span class="n">o2p</span>
+
+
+<div class="viewcode-block" id="JobSpec"><a class="viewcode-back" href="../../api.html#psij.job_spec.JobSpec">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">JobSpec</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A class to hold information about the characteristics of a:class:`~psij.Job`."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">executable</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">arguments</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">directory</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">inherit_environment</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">environment</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">stdin_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">stdout_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">stderr_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">resources</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ResourceSpec</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">attributes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">JobAttributes</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">pre_launch</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">post_launch</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">launcher</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Constructs a `JobSpec` object while allowing its properties to be initialized.</span>
+
+<span class="sd">        :param name: A name for the job. The name plays no functional role except that</span>
+<span class="sd">            :class:`~psij.JobExecutor` implementations may attempt to use the name to label the</span>
+<span class="sd">            job as presented by the underlying implementation.</span>
+<span class="sd">        :param executable: An executable, such as "/bin/date".</span>
+<span class="sd">        :param arguments: The argument list to be passed to the executable. Unlike with execve(),</span>
+<span class="sd">            the first element of the list will correspond to `argv[1]` when accessed by the invoked</span>
+<span class="sd">            executable.</span>
+<span class="sd">        :param directory: The directory, on the compute side, in which the executable is to be run</span>
+<span class="sd">        :param inherit_environment: If this flag is set to `False`, the job starts with an empty</span>
+<span class="sd">            environment. The only environment variables that will be accessible to the job are the</span>
+<span class="sd">            ones specified by this property. If this flag is set to `True`, which is the default,</span>
+<span class="sd">            the job will also have access to variables inherited from the environment in which the</span>
+<span class="sd">            job is run.</span>
+<span class="sd">        :param environment: A mapping of environment variable names to their respective values.</span>
+<span class="sd">        :param stdin_path: Path to a file whose contents will be sent to the job's standard input.</span>
+<span class="sd">        :param stdout_path: A path to a file in which to place the standard output stream of the</span>
+<span class="sd">            job.</span>
+<span class="sd">        :param stderr_path: A path to a file in which to place the standard error stream of the job.</span>
+<span class="sd">        :param resources: The resource requirements specify the details of how the job is to be run</span>
+<span class="sd">            on a cluster, such as the number and type of compute nodes used, etc.</span>
+<span class="sd">        :param attributes: Job attributes are details about the job, such as the walltime, that are</span>
+<span class="sd">            descriptive of how the job behaves. Attributes are, in principle, non-essential in that</span>
+<span class="sd">            the job could run even though no attributes are specified. In practice, specifying a</span>
+<span class="sd">            walltime is often necessary to prevent LRMs from prematurely terminating a job.</span>
+<span class="sd">        :param pre_launch: An optional path to a pre-launch script. The pre-launch script is</span>
+<span class="sd">            sourced before the launcher is invoked. It, therefore, runs on the service node of the</span>
+<span class="sd">            job rather than on all of the compute nodes allocated to the job.</span>
+<span class="sd">        :param post_launch: An optional path to a post-launch script. The post-launch script is</span>
+<span class="sd">            sourced after all the ranks of the job executable complete and is sourced on the same</span>
+<span class="sd">            node as the pre-launch script.</span>
+<span class="sd">        :param launcher: The name of a launcher to use, such as "mpirun", "srun", "single", etc.</span>
+<span class="sd">            For a list of available launchers,:ref:`launchers`</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">executable</span> <span class="o">=</span> <span class="n">executable</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span> <span class="o">=</span> <span class="n">arguments</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">directory</span> <span class="o">=</span> <span class="n">directory</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">inherit_environment</span> <span class="o">=</span> <span class="n">inherit_environment</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">environment</span> <span class="o">=</span> <span class="n">environment</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stdin_path</span> <span class="o">=</span> <span class="n">stdin_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stdout_path</span> <span class="o">=</span> <span class="n">stdout_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stderr_path</span> <span class="o">=</span> <span class="n">stderr_path</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">resources</span> <span class="o">=</span> <span class="n">resources</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span> <span class="o">=</span> <span class="n">attributes</span> <span class="k">if</span> <span class="n">attributes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">JobAttributes</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pre_launch</span> <span class="o">=</span> <span class="n">pre_launch</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">post_launch</span> <span class="o">=</span> <span class="n">post_launch</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">launcher</span> <span class="o">=</span> <span class="n">launcher</span>
+
+        <span class="c1"># TODO: `resources` is of type `ResourceSpec`, not `ResourceSpecV1`.  An</span>
+        <span class="c1">#       connector trying to access `job.spec.resources.process_count`</span>
+        <span class="c1">#       will thus face an `unknown member` warning.</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns the name of the job."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">executable</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_job_spec_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns jobspec structure as dict."""</span>
+        <span class="c1"># convention:</span>
+        <span class="c1">#  - if expected value is a string then the dict is initialized with an empty string</span>
+        <span class="c1"># - if the expected value is an object than the key is initialzied with None</span>
+
+        <span class="n">job_spec</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+        <span class="n">job_spec</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">'name'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+            <span class="s1">'executable'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+            <span class="s1">'arguments'</span><span class="p">:</span> <span class="p">[],</span>
+            <span class="s1">'directory'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">'inherit_environment'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s1">'environment'</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s1">'stdin_path'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">'stdout_path'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">'stderr_path'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">'resources'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">'attributes'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s1">'launcher'</span><span class="p">:</span> <span class="kc">None</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="n">job_spec</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Returns a dictionary representation of this object."""</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_job_spec_dict</span>
+
+        <span class="c1"># Map properties to keys</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'executable'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">executable</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'arguments'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">arguments</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'directory'</span><span class="p">]</span> <span class="o">=</span> <span class="n">o2p</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directory</span><span class="p">)</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'inherit_environment'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">inherit_environment</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'environment'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">environment</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'stdin_path'</span><span class="p">]</span> <span class="o">=</span> <span class="n">o2p</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stdin_path</span><span class="p">)</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'stdout_path'</span><span class="p">]</span> <span class="o">=</span> <span class="n">o2p</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stdout_path</span><span class="p">)</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'stderr_path'</span><span class="p">]</span> <span class="o">=</span> <span class="n">o2p</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stderr_path</span><span class="p">)</span>
+        <span class="n">d</span><span class="p">[</span><span class="s1">'resources'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span>
+
+        <span class="c1"># Handle attributes property</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="p">:</span>
+            <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">'duration'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                <span class="s1">'queue_name'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                <span class="s1">'project_name'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                <span class="s1">'reservation_id'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+                <span class="s1">'custom_attributes'</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="p">}</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'duration'</span><span class="p">,</span> <span class="s1">'queue_name'</span><span class="p">,</span> <span class="s1">'project_name'</span><span class="p">,</span> <span class="s1">'reservation_id'</span><span class="p">]:</span>
+                    <span class="k">if</span> <span class="n">v</span><span class="p">:</span>
+                        <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+                <span class="k">elif</span> <span class="n">k</span> <span class="o">==</span> <span class="s2">"_custom_attributes"</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">v</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">ck</span><span class="p">,</span> <span class="n">cv</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="k">if</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'str'</span><span class="p">,</span>
+                                                         <span class="s1">'list'</span><span class="p">,</span>
+                                                         <span class="s1">'dict'</span><span class="p">,</span>
+                                                         <span class="s1">'NoneType'</span><span class="p">,</span>
+                                                         <span class="s1">'bool'</span><span class="p">,</span>
+                                                         <span class="s1">'int'</span><span class="p">]:</span>
+                                <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Unsupported type "</span>
+                                                 <span class="o">+</span> <span class="nb">type</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span>
+                                                 <span class="o">+</span> <span class="s2">" in JobAttributes.custom_attributes for key "</span>
+                                                 <span class="o">+</span> <span class="n">ck</span>
+                                                 <span class="o">+</span> <span class="s2">", skipping</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="k">if</span> <span class="n">ck</span><span class="p">:</span>
+                                <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">][</span><span class="s1">'custom_attributes'</span><span class="p">][</span><span class="n">ck</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">][</span><span class="s1">'custom_attributes'</span><span class="p">][</span><span class="n">ck</span><span class="p">]</span> <span class="o">=</span> <span class="n">cv</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Unsupported attribute "</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span> <span class="s2">", skipping attribute</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">d</span><span class="p">[</span><span class="s1">'attributes'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span><span class="p">:</span>
+
+            <span class="n">d</span><span class="p">[</span><span class="s1">'resources'</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">'node_count'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s1">'process_count'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s1">'process_per_node'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s1">'cpu_cores_per_process'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s1">'gpu_cores_per_process'</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="s1">'exclusive_node_use'</span><span class="p">:</span> <span class="kc">None</span>
+            <span class="p">}</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="vm">__dict__</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s1">'resources'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+                <span class="n">d</span><span class="p">[</span><span class="s1">'resources'</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="k">return</span> <span class="n">d</span></div>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ExaWorks Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

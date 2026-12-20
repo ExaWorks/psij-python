@@ -1,0 +1,326 @@
+The PSI/J API
+=============
+
+
+PSI/J Core
+----------
+
+Job
+^^^
+
+.. autoclass:: psij.Job
+    :members:
+    :member-order: groupwise
+
+JobSpec
+^^^^^^^
+
+.. autoclass:: psij.JobSpec
+    :members:
+    :member-order: groupwise
+
+JobAttributes
+^^^^^^^^^^^^^
+
+.. autoclass:: psij.JobAttributes
+    :members:
+    :member-order: groupwise
+
+ResourceSpec
+^^^^^^^^^^^^
+
+.. autoclass:: psij.ResourceSpec
+    :members:
+    :member-order: groupwise
+
+ResourceSpecV1
+~~~~~~~~~~~~~~
+
+.. autoclass:: psij.ResourceSpecV1
+    :members:
+    :member-order: groupwise
+
+JobStatus
+^^^^^^^^^
+
+.. autoclass:: psij.JobStatus
+    :members:
+    :member-order: groupwise
+
+JobState
+^^^^^^^^
+
+.. autoclass:: psij.JobState
+    :members:
+    :member-order: groupwise
+
+
+Serialization
+^^^^^^^^^^^^^
+
+psij.serialize.Export
+~~~~~~~~~~~~~~~~~~~~~
+
+psij.serialize.Import
+~~~~~~~~~~~~~~~~~~~~~
+
+
+Miscellaneous
+^^^^^^^^^^^^^
+
+utils module
+~~~~~~~~~~~~
+
+.. automodule:: psij.utils
+    :members:
+
+version module
+~~~~~~~~~~~~~~
+
+.. automodule:: psij.version
+    :members:
+
+Descriptor
+~~~~~~~~~~
+
+.. autoclass:: psij.descriptor.Descriptor
+    :members:
+    :member-order: groupwise
+
+
+Exceptions
+^^^^^^^^^^
+
+exceptions module
+~~~~~~~~~~~~~~~~~
+
+.. automodule:: psij.exceptions
+    :members:
+
+
+Executors
+---------
+
+The concrete executor implementations provided by this version of PSI/J Python are:
+
+.. _available-executors:
+
+Cobalt
+^^^^^^
+
+.. autoclass:: psij.executors.batch.cobalt.CobaltJobExecutor
+    :members:
+    :member-order: groupwise
+
+CobaltExecutorConfig
+~~~~~~~~~~~~~~~~~~~~
+
+.. autoclass:: psij.executors.batch.cobalt.CobaltExecutorConfig
+    :members:
+    :member-order: groupwise
+
+Flux
+^^^^
+
+.. autoclass:: psij.executors.flux.FluxJobExecutor
+    :members:
+    :member-order: groupwise
+
+Local
+^^^^^
+
+.. autoclass:: psij.executors.local.LocalJobExecutor
+    :members:
+    :member-order: groupwise
+
+LSF
+^^^
+
+.. autoclass:: psij.executors.batch.lsf.LsfJobExecutor
+    :members:
+    :member-order: groupwise
+
+LsfExecutorConfig
+~~~~~~~~~~~~~~~~~
+
+.. autoclass:: psij.executors.batch.lsf.LsfExecutorConfig
+    :members:
+    :member-order: groupwise
+
+nqsv
+^^^^
+
+.. autoclass:: psij.executors.batch.nqsv.NQSVJobExecutor
+    :members:
+    :member-order: groupwise
+
+NQSVExecutorConfig
+~~~~~~~~~~~~~~~~~~
+
+.. autoclass:: psij.executors.batch.nqsv.NQSVExecutorConfig
+    :members:
+    :member-order: groupwise
+
+PBS Pro
+^^^^^^^
+
+.. autoclass:: psij.executors.batch.pbs.PBSJobExecutor
+    :members:
+    :member-order: groupwise
+
+PBS Classic
+^^^^^^^^^^^
+
+.. autoclass:: psij.executors.batch.pbs_classic.PBSClassicJobExecutor
+    :members:
+    :member-order: groupwise
+
+Radical Pilot
+^^^^^^^^^^^^^
+
+.. autoclass:: psij.executors.rp.RPJobExecutor
+    :members:
+    :member-order: groupwise
+
+Son of Grid Engine
+^^^^^^^^^^^^^^^^^^
+
+.. autoclass:: psij.executors.batch.sge.SGEJobExecutor
+    :members:
+    :member-order: groupwise
+
+SGEExecutorConfig
+~~~~~~~~~~~~~~~~~
+
+.. autoclass:: psij.executors.batch.sge.SGEExecutorConfig
+    :members:
+    :member-order: groupwise
+
+Slurm
+^^^^^
+
+.. autoclass:: psij.executors.batch.slurm.SlurmJobExecutor
+    :members:
+    :member-order: groupwise
+
+SlurmExecutorConfig
+~~~~~~~~~~~~~~~~~~~
+
+.. autoclass:: psij.executors.batch.slurm.SlurmExecutorConfig
+    :members:
+    :member-order: groupwise
+
+
+Executor Infrastructure
+-----------------------
+
+JobExecutor
+^^^^^^^^^^^
+
+.. autoclass:: psij.JobExecutor
+    :members:
+    :member-order: groupwise
+
+JobExecutorConfig
+^^^^^^^^^^^^^^^^^
+
+.. autoclass:: psij.JobExecutorConfig
+    :members:
+    :member-order: groupwise
+
+batch_scheduler_executor module
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. automodule:: psij.executors.batch.batch_scheduler_executor
+    :members:
+
+SubmitScriptGenerator
+^^^^^^^^^^^^^^^^^^^^^
+
+.. autoclass:: psij.executors.batch.script_generator.SubmitScriptGenerator
+    :members:
+    :member-order: groupwise
+
+TemplatedScriptGenerator
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. autoclass:: psij.executors.batch.script_generator.TemplatedScriptGenerator
+    :members:
+    :member-order: groupwise
+
+template_function_library module
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. automodule:: psij.executors.batch.template_function_library
+    :members:
+
+
+
+Launchers
+---------
+
+
+.. _available-launchers:
+
+aprun
+^^^^^
+
+.. autoclass:: psij.launchers.aprun.AprunLauncher
+    :members:
+    :member-order: groupwise
+
+jrun
+^^^^
+
+.. autoclass:: psij.launchers.jsrun.JsrunLauncher
+    :members:
+    :member-order: groupwise
+
+mpirun
+^^^^^^
+
+.. autoclass:: psij.launchers.mpirun.MPILauncher
+    :members:
+    :member-order: groupwise
+
+multiple
+^^^^^^^^
+
+.. autoclass:: psij.launchers.multiple.MultipleLauncher
+    :members:
+    :member-order: groupwise
+
+single
+^^^^^^
+
+.. autoclass:: psij.launchers.single.SingleLauncher
+    :members:
+    :member-order: groupwise
+
+srun
+^^^^
+
+.. autoclass:: psij.launchers.srun.SrunLauncher
+    :members:
+    :member-order: groupwise
+
+
+
+Launcher Infrastructure
+-----------------------
+
+Launcher
+^^^^^^^^
+
+.. autoclass:: psij.Launcher
+    :members:
+    :member-order: groupwise
+
+ScriptBasedLauncher
+^^^^^^^^^^^^^^^^^^^
+
+.. autoclass:: psij.launchers.script_based_launcher.ScriptBasedLauncher
+    :members:
+    :member-order: groupwise
+
+

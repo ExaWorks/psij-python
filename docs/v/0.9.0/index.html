@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portable Submission Interface for Jobs (PSI/J) - Python Library &mdash; PSI/J 0.0.1 documentation</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/extras.css" type="text/css" />
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+        <script src="_static/jquery.js"></script>
+        <script src="_static/underscore.js"></script>
+        <script src="_static/doctools.js"></script>
+        <script src="_static/extras.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting Started" href="getting_started.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            PSI/J
+          </a>
+              <div class="version">
+                0.0.1
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">The PSI/J API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/index.html">Developer Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">PSI/J</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Portable Submission Interface for Jobs (PSI/J) - Python Library</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="portable-submission-interface-for-jobs-psi-j-python-library">
+<h1>Portable Submission Interface for Jobs (PSI/J) - Python Library<a class="headerlink" href="#portable-submission-interface-for-jobs-psi-j-python-library" title="Permalink to this headline">¶</a></h1>
+<a class="reference internal image-reference" href="_images/psij.png"><img alt="_images/psij.png" class="align-center" src="_images/psij.png" style="width: 70%;" /></a>
+<p>PSI/J provides a modern unified API across different HPC schedulers, enabling
+your HPC application to run virtually anywhere.  PSI/J automatically translates
+abstract job specifications into concrete scripts and commands to send to the
+scheduler. PSI/J was built by a team with decades of experience building
+workflow systems for large scale computing. PSI/J has a number of advantages:</p>
+<ol class="arabic simple">
+<li><p><strong>Runs entirely in user space:</strong> No need to wait for infrequent deployment cycles, it’s easy to leverage built-in or commmunity-provided plug-ins.</p></li>
+<li><p><strong>An asynchronous modern API for job management:</strong> A clean Python API for requesting and managing jobs.</p></li>
+<li><p><strong>Supports the common batch schedulers:</strong> We test PSI/J across multiple DOE supercomputer centers. It’s easy to test PSI/J on your systems and share the results with the community.</p></li>
+<li><p><strong>Built by the HPC community, for the HPC community:</strong> PSI/J is based on a number of libraries used by state-of-the-art HPC workflow applications.</p></li>
+<li><p><strong>PSI/J is an open source project:</strong> We are establishing a community to develop, test, and deploy PSI/J across many HPC facilities.</p></li>
+</ol>
+<p>Most HPC centers now feature multiple schedulers, rolling policy changes and
+deployments of software stacks, and subtle differences even across systems with
+similar architectures. <strong>PSI/J is designed to tame this complexity</strong> and provide
+computational scientists and workflow developers a common API for interacting
+with HPC centers.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#requirements">Requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#install-from-pip">Install from pip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#install-from-source">Install from Source</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#basic-usage">Basic Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#who-psi-j-is-for">Who PSI/J Is for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#who-psi-j-is-probably-not-for">Who PSI/J Is (Probably) Not for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#terminology">Terminology</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#what-is-a-job">What is a Job?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#what-is-a-jobexecutor">What is a JobExecutor?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#submit-a-job">Submit a Job</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#multiple-jobs">Multiple Jobs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#configuring-your-job">Configuring Your Job</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#job-arguments">Job Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#job-environment">Job Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#job-stdio">Job Stdio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#job-resources">Job Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#launching-methods">Launching Methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#scheduling-information">Scheduling Information</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#managing-job-state">Managing Job State</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#waiting-for-completion">Waiting for Completion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#canceling-your-job">Canceling Your Job</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#status-callbacks">Status Callbacks</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">The PSI/J API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#the-job-class-and-its-modifiers">The Job Class and Its Modifiers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#job-modifiers">Job Modifiers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#executors">Executors</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#jobexecutor-base-class">JobExecutor Base Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#cobalt">Cobalt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#flux">Flux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#lsf">LSF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#pbs">PBS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#slurm">Slurm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#local">Local</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#radical-pilot">Radical Pilot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#launchers">Launchers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#launcher-base-class">Launcher Base Class</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#aprun">aprun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#jsrun">jsrun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#srun">srun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#mpirun">mpirun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#single">single</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#multiple">multiple</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#other-package-contents">Other Package Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#api-reference">API Reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href=".generated/modules.html">src</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development/index.html">Developer Docs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development/contributing.html">Contributing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/contributing.html#how-to-contribute">How to Contribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/contributing.html#running-the-tests">Running the Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/contributing.html#building-the-documentation">Building the Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/programming.html">Architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/programming.html#the-executor-loading-system">The Executor Loading System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/programming.html#the-batch-scheduler-executor">The Batch Scheduler Executor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/programming.html#script-based-launchers">Script Based Launchers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/tutorial_add_executor.html">Adding an executor</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#what-is-an-executor-and-why-might-you-want-to-add-one">What Is an Executor and Why Might You Want to Add One?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#a-not-implemented-stub">A Not-implemented Stub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#implementing-job-submission">Implementing Job Submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#implementing-status">Implementing Status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#implementing-cancel">Implementing Cancel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#what-s-missing">What’s Missing?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/tutorial_add_executor.html#how-to-distribute-your-executor">How to Distribute Your Executor</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="getting_started.html" class="btn btn-neutral float-right" title="Getting Started" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The ExaWorks Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
