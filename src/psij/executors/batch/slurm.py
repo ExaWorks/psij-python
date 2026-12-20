@@ -162,7 +162,7 @@ class SlurmJobExecutor(BatchSchedulerExecutor):
         for line in lines:
             if not line:
                 continue
-            cols = line.split()
+            cols = line.strip().split(None, 2)
             assert len(cols) == 3
             native_id = cols[0]
             state = self._get_state(cols[1])
